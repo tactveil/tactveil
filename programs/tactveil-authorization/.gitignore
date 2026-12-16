@@ -1,4 +1,6 @@
-target/
-node_modules/
-.anchor/
-test-ledger/
+target
+.anchor
+node_modules
+*.log
+test-ledger
+.DS_Store
