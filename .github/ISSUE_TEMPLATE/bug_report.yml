@@ -1,0 +1,13 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "Steps to reproduce, expected and actual result." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version or commit }
+  - type: dropdown
+    attributes:
+      label: Area
+      options: [Browser SDK, Server SDK, REST API, Dashboard, Solana program, Docs]
