@@ -1,0 +1,51 @@
+{
+  "name": "@tactveil/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@fingerprintjs/fingerprintjs": "5.3.0",
+    "@gsap/react": "2.1.2",
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.8.0",
+    "@paper-design/shaders-react": "0.0.84",
+    "@semaphore-protocol/core": "4.14.5",
+    "@semaphore-protocol/proof": "4.14.5",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.0",
+    "@tactveil/sdk": "workspace:*",
+    "@tactveil/server": "workspace:*",
+    "@tactveil/solana": "workspace:*",
+    "gsap": "3.15.1",
+    "lenis": "1.3.30",
+    "motion": "14.14.0",
+    "next": "16.5.1",
+    "postgres": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "sugar-high": "2.8.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@solana/web3.js": "1.99.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}
