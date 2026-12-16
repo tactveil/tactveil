@@ -31,8 +31,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: gitleaks/gitleaks-action@v2
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      # Scan the full history with the official image (the action mis-handles a repository's first push).
+      - run: >
+          docker run --rm -v "$PWD:/repo" --entrypoint sh ghcr.io/gitleaks/gitleaks:v8.24.3
+          -c 'git config --global --add safe.directory /repo && gitleaks git /repo --redact --verbose --exit-code 1'
   solana-program:
     runs-on: ubuntu-latest
     steps:
