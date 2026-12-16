@@ -1,0 +1,13 @@
+{
+  "name": "example-vanilla",
+  "private": true,
+  "type": "module",
+  "description": "A separate app that integrates Tactveil: passkey sign-in, session exchange, action approval, private vote.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "dependencies": {
+    "@tactveil/server": "workspace:*",
+    "@tactveil/sdk": "workspace:*"
+  }
+}

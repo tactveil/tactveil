@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Example Wallet (Tactveil integration)</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1b1d22; }
+    button { font: inherit; padding: .5rem .9rem; margin: .25rem .25rem .25rem 0; cursor: pointer; }
+    pre { background: #f3f4f7; padding: .75rem; overflow-x: auto; font-size: .8rem; white-space: pre-wrap; }
+    input { font: inherit; padding: .4rem; width: 12rem; }
+  </style>
+</head>
+<body>
+  <h1>Example Wallet</h1>
+  <p>A separate application on its own origin that uses Tactveil for sign-in, withdrawal approval and an anonymous vote.</p>
+  <section>
+    <button id="signup">Create account</button>
+    <button id="signin">Sign in</button>
+    <button id="logout">Sign out</button>
+  </section>
+  <section>
+    <h2>Withdraw</h2>
+    <label>Amount (minor units) <input id="amount" value="250000000" inputmode="numeric" /></label>
+    <button id="withdraw">Approve and withdraw</button>
+    <button id="replay">Replay last approval</button>
+  </section>
+  <section>
+    <h2>Anonymous vote</h2>
+    <button id="enroll">Enroll private credential</button>
+    <button id="vote">Vote yes on proposal 42</button>
+  </section>
+  <pre id="log" aria-live="polite"></pre>
+  <script type="module" nonce="__NONCE__">
+    import { Tactveil } from "/sdk/index.js";
+    const auth = new Tactveil("__PK__", { apiUrl: "__API__" });
+    const log = (label, v) => { document.getElementById("log").textContent = `${label}\n${JSON.stringify(v, null, 2)}\n\n` + document.getElementById("log").textContent; };
+    const api = async (path, body) => {
+      const res = await fetch(path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, body: body && JSON.stringify(body) });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+      return json;
+    };
+    const guard = (label, fn) => async () => { try { log(label, await fn()); } catch (e) { log(`${label} failed`, e.message); } };
+    let last = null;
+
+    document.getElementById("signup").onclick = guard("signed up", async () => api("/api/session", await auth.signUp({ userName: "demo@example.com" })));
+    document.getElementById("signin").onclick = guard("signed in", async () => api("/api/session", await auth.signIn()));
+    document.getElementById("logout").onclick = guard("signed out", () => api("/api/logout", {}));
+    document.getElementById("withdraw").onclick = guard("withdrawal", async () => {
+      const payload = { amountMinor: document.getElementById("amount").value, asset: "USDC", destination: "7Yb9TestDestination" };
+      const { authorization } = await auth.authorize({ action: "withdraw", payload });
+      last = { authorization, payload };
+      return api("/api/withdraw", last);
+    });
+    document.getElementById("replay").onclick = guard("replay", () => (last ? api("/api/withdraw", last) : Promise.reject(new Error("approve once first"))));
+    document.getElementById("enroll").onclick = guard("enrolled", () => auth.enrollPrivate());
+    document.getElementById("vote").onclick = guard("vote", async () => {
+      const p = await auth.privateAuthorize({ action: "vote", payload: { proposal: "42", choice: "yes" }, scope: "proposal-42" });
+      return { ...(await api("/api/vote", p)), provingMs: p.metrics.provingMs };
+    });
+  </script>
+</body>
+</html>
