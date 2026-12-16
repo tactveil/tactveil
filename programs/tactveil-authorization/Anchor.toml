@@ -1,0 +1,24 @@
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+tactveil_authorization = "8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV"
+
+[programs.localnet]
+tactveil_authorization = "8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "pnpm exec mocha -n import=tsx -t 1000000 'tests/**/*.ts'"
+
+[hooks]
+
+[test]
+# Deploy as upgradeable with the wallet as authority, like devnet; `initialize` requires it.
+upgradeable = true
