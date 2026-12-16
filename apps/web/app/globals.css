@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Tactveil tokens. Palette from the brand brief; green/red only ever mean a real verification result. */
+@theme {
+  --color-obsidian: #080a0f;
+  --color-surface: #11151d;
+  --color-raised: #171c26;
+  --color-line: #222936;
+  --color-line-strong: #323b4c;
+  --color-lavender: #a7b2ff;
+  --color-lavender-deep: #6f7cf0;
+  --color-ice: #9fdcff;
+  --color-silver: #c9ced8;
+  --color-ink: #eceef2;
+  --color-slate: #8a93a6;
+  --color-pass: #8fe3b5;
+  --color-fail: #ff9a9a;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  /* Type scale: 1.25 ratio, 16px base */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+  --text-5xl: 4.768rem;
+
+  --ease-veil: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-obsidian);
+  color: var(--color-ink);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-lavender) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Long-form text (docs, legal, security pages) */
+.prose-tv h2 { font-size: var(--text-xl); font-weight: 600; margin: 2.5rem 0 0.75rem; letter-spacing: -0.01em; scroll-margin-top: 6rem; }
+.prose-tv h3 { font-size: var(--text-lg); font-weight: 600; margin: 2rem 0 0.5rem; scroll-margin-top: 6rem; }
+.prose-tv p, .prose-tv li { color: var(--color-silver); }
+.prose-tv p { margin: 0.75rem 0; }
+.prose-tv ul { list-style: disc; padding-left: 1.25rem; margin: 0.75rem 0; }
+.prose-tv ol { list-style: decimal; padding-left: 1.25rem; margin: 0.75rem 0; }
+.prose-tv li { margin: 0.35rem 0; }
+.prose-tv a { color: var(--color-lavender); text-underline-offset: 3px; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-lavender) 40%, transparent); }
+.prose-tv code { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.85em; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 4px; padding: 0.05rem 0.3rem; }
+.prose-tv pre code { background: none; border: 0; padding: 0; }
+.prose-tv table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; font-size: var(--text-sm); margin: 1rem 0; }
+.prose-tv th { text-align: left; color: var(--color-slate); font-weight: 500; border-bottom: 1px solid var(--color-line-strong); padding: 0.5rem 0.75rem 0.5rem 0; }
+.prose-tv td { border-bottom: 1px solid var(--color-line); padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; color: var(--color-silver); }
+.prose-tv strong { color: var(--color-ink); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* The one orchestrated motion: ridges draw in, inner to outer. */
+.tv-ridge path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tv-draw 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+@keyframes tv-draw {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-ridge path { stroke-dashoffset: 0; animation: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Intro elements start hidden and GSAP reveals them. If scripts never run, a CSS fallback shows them after 1.6s. */
+[data-intro] { opacity: 0; animation: tv-show 0.01s 1.6s forwards; }
+@keyframes tv-show { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-intro] { opacity: 1; animation: none; } }
+
+/* Display type */
+.display { font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; text-wrap: balance; }
+.headline { font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+.lede { color: var(--color-silver); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; text-wrap: pretty; }
+
+/* Hairline frame with a lit top edge: the one surface treatment, used for live and code panels. */
+.panel {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-surface) 92%, var(--color-lavender)) 0%, var(--color-surface) 40%);
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-lavender) 22%, transparent), 0 30px 80px -40px rgb(0 0 0 / 0.8);
+}
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; padding: 0.7rem 1.35rem; font-weight: 500; font-size: 0.95rem; transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-veil); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--color-ink); color: var(--color-obsidian); }
+.btn-primary:hover { background: var(--color-lavender); }
+.btn-quiet { border: 1px solid color-mix(in oklab, var(--color-ink) 18%, transparent); color: var(--color-ink); background: color-mix(in oklab, var(--color-obsidian) 40%, transparent); backdrop-filter: blur(8px); }
+.btn-quiet:hover { border-color: color-mix(in oklab, var(--color-ink) 45%, transparent); }
+
+/* Code highlighting (sugar-high) */
+.sh { --sh-class: #c9ced8; --sh-identifier: #eceef2; --sh-sign: #8a93a6; --sh-property: #9fdcff; --sh-entity: #a7b2ff; --sh-jsxliterals: #c9ced8; --sh-string: #c3c9ff; --sh-keyword: #8f9bff; --sh-comment: #8a93a6; }
+
+/* Grain overlay for flat sections */
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
