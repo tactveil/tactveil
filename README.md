@@ -20,6 +20,18 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 - **On-chain verifier on Solana mainnet:** [`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV). Source in [programs/tactveil-authorization](programs/tactveil-authorization).
 - **No biometric data, ever.** Face and fingerprint checks happen on the user's device; Tactveil stores public keys and signatures.
 
+## Repositories
+
+| Repository | What it is |
+|---|---|
+| [tactveil/tactveil](https://github.com/tactveil/tactveil) | This monorepo: service, website, docs and everything wired together |
+| [tactveil/tactveil-program](https://github.com/tactveil/tactveil-program) | Solana verifier program (Anchor), live on mainnet |
+| [tactveil/tactveil-sdk](https://github.com/tactveil/tactveil-sdk) | Browser SDK |
+| [tactveil/tactveil-server](https://github.com/tactveil/tactveil-server) | Server SDK and TVA1 token verifier |
+| [tactveil/tactveil-solana](https://github.com/tactveil/tactveil-solana) | TypeScript client for the on-chain verifier |
+
+The component repositories are published from their folders here with full history (`scripts/sync-repos.sh`).
+
 ## What's in this repository
 
 | Path | What it is |
