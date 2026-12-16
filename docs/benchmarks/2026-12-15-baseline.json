@@ -1,0 +1,80 @@
+{
+  "node": "v26.14.0",
+  "openssl": "4.1.1",
+  "platform": "darwin-arm64",
+  "results": {
+    "Ed25519 sign (OpenSSL)": {
+      "n": 500,
+      "p50_ms": "0.017",
+      "p95_ms": "0.019"
+    },
+    "Ed25519 verify (OpenSSL)": {
+      "n": 500,
+      "p50_ms": "0.037",
+      "p95_ms": "0.040"
+    },
+    "ML-DSA-65 keygen (OpenSSL)": {
+      "n": 100,
+      "p50_ms": "0.070",
+      "p95_ms": "0.081"
+    },
+    "ML-DSA-65 sign (OpenSSL)": {
+      "n": 300,
+      "p50_ms": "0.240",
+      "p95_ms": "0.693"
+    },
+    "ML-DSA-65 verify (OpenSSL)": {
+      "n": 300,
+      "p50_ms": "0.059",
+      "p95_ms": "0.062"
+    },
+    "ML-DSA-65 sign (noble, JS)": {
+      "n": 50,
+      "p50_ms": "0.286",
+      "p95_ms": "0.762"
+    },
+    "ML-DSA-65 verify (noble, JS)": {
+      "n": 50,
+      "p50_ms": "0.135",
+      "p95_ms": "0.224"
+    },
+    "ML-KEM-768 encapsulate (OpenSSL)": {
+      "n": 300,
+      "p50_ms": "0.015",
+      "p95_ms": "0.018"
+    },
+    "ML-KEM-768 decapsulate (OpenSSL)": {
+      "n": 300,
+      "p50_ms": "0.022",
+      "p95_ms": "0.024"
+    },
+    "ML-KEM-768 encapsulate (noble, JS)": {
+      "n": 100,
+      "p50_ms": "0.090",
+      "p95_ms": "0.146"
+    },
+    "ML-KEM-768 decapsulate (noble, JS)": {
+      "n": 100,
+      "p50_ms": "0.058",
+      "p95_ms": "0.094"
+    },
+    "Semaphore prove, 64 members (Node)": {
+      "n": 10,
+      "p50_ms": "91.100",
+      "p95_ms": "93.482"
+    },
+    "Semaphore verify (Node)": {
+      "n": 10,
+      "p50_ms": "4.752",
+      "p95_ms": "5.733"
+    },
+    "API authentication/options, sequential (dev server)": {
+      "n": 50,
+      "p50_ms": "2.622",
+      "p95_ms": "4.321"
+    },
+    "API 50 concurrent authentication/options (dev server)": {
+      "total_ms": "94.1"
+    }
+  }
+}
