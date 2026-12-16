@@ -46,7 +46,7 @@ function Inner() {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative aspect-square w-full max-w-[24rem]">
+      <div className="relative aspect-square w-full max-w-[min(22rem,48svh)]">
         <div aria-hidden className="absolute inset-[-12%] rounded-full bg-[radial-gradient(closest-side,rgb(111_124_240/0.28),transparent)] blur-2xl" />
         <div aria-hidden className="absolute inset-0 rounded-full border border-lavender/15" />
         <div aria-hidden className="absolute inset-[6%] rounded-full border border-lavender/10" />

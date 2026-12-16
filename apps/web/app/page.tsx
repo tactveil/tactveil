@@ -156,15 +156,15 @@ export default async function Home() {
           <VeilBackdrop className="absolute inset-0" />
           <div className="absolute inset-0 bg-gradient-to-b from-obsidian/30 via-transparent to-obsidian" />
         </div>
-        <Intro className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.25fr_1fr]">
+        <Intro className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
           <div>
-            <h1 data-split data-intro className="display text-[clamp(2.9rem,6.6vw,5.9rem)]">
+            <h1 data-split data-intro className="display hero-title">
               Biometric security that never sees a biometric.
             </h1>
-            <p data-intro className="lede mt-7 max-w-[36rem]">
+            <p data-intro className="lede mt-6 max-w-[34rem]">
               Passkey sign-in, per-action approvals, anonymous membership proofs and post-quantum signatures. Your users touch. You get cryptographic proof. Nobody gets their data.
             </p>
-            <div data-intro className="mt-10 flex flex-wrap gap-3">
+            <div data-intro className="mt-8 flex flex-wrap gap-3">
               <Link href="/signup" className="btn btn-primary">
                 Start building for free
               </Link>

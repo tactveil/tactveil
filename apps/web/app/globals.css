@@ -103,6 +103,8 @@ body {
 @media (prefers-reduced-motion: reduce) { [data-intro] { opacity: 1; animation: none; } }
 
 /* Display type */
+/* Hero headline: scales with width AND height, so short laptop screens and phones keep the CTA above the fold. */
+.hero-title { font-size: clamp(2.3rem, min(9.4vw, 5vw + 0.6rem, 6.8svh), 4.5rem); }
 .display { font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; text-wrap: balance; }
 .headline { font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
 .lede { color: var(--color-silver); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; text-wrap: pretty; }
