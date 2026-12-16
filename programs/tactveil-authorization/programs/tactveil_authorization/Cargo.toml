@@ -23,7 +23,7 @@ custom-panic = []
 [dependencies]
 anchor-lang = "1.2.2"
 # Anchor 1.x no longer re-exports these from solana_program.
-solana-instructions-sysvar = "3.0.1"
+solana-instructions-sysvar = "5.0.0"
 solana-sdk-ids = "3.1.0"
 
 [lints.rust]
