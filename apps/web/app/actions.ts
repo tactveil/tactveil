@@ -10,14 +10,14 @@ import { dashboardRp, endDeveloperSession, insertKeys, ownedProject, requireDeve
 import { logEvent } from "@/lib/tenancy";
 import * as priv from "@/lib/private";
 
-export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
+export type Result<T> = { ok: true; data: T } | { ok: false; error: string; code?: string };
 
 /** Server actions return errors as values: thrown errors are redacted in production builds. */
 async function act<T>(fn: () => Promise<T>): Promise<Result<T>> {
   try {
     return { ok: true, data: await fn() };
   } catch (e) {
-    if (e instanceof ApiError) return { ok: false, error: e.message };
+    if (e instanceof ApiError) return { ok: false, error: e.message, code: e.code };
     if (e instanceof z.ZodError) return { ok: false, error: e.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") };
     console.error(JSON.stringify({ level: "error", where: "server-action", error: String(e), stack: (e as Error)?.stack }));
     return { ok: false, error: "Something went wrong on our side. Try again." };
