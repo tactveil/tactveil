@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+  - examples/*
+allowBuilds:
+  bufferutil: false
+  esbuild: true
+  utf-8-validate: false
+# Security patches for transitive dependencies (pnpm audit, 2026-12-15).
+overrides:
+  "ws@>=8.0.0 <8.23.0": "8.23.2"
+  "underscore@<1.13.8": "1.13.8"
+  "uuid@<11.1.1": "11.1.1"
+  "stream-json@<3.6.0": "3.9.0"
+  "snarkjs@<0.6.12": "0.7.5"

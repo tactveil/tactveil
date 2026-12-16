@@ -1,0 +1,18 @@
+# Never upload secrets, local data, keys or build output to Vercel.
+**/.env
+**/.env.*
+!**/.env.example
+**/.data
+**/node_modules
+**/.next
+**/target
+**/.anchor
+**/*.log
+**/*.tsbuildinfo
+**/.DS_Store
+.playwright-mcp
+coverage
+test-results
+playwright-report
+# The on-chain program is not part of the web build (its keypairs live in target/, excluded above).
+programs
