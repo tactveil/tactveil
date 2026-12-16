@@ -11,11 +11,11 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 <a href="https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV"><img src="https://img.shields.io/badge/Solana-mainnet-a7b2ff" alt="Solana mainnet program"></a>
 </p>
 
-<p align="center"><a href="https://tactveil.vercel.app">Website</a> · <a href="https://tactveil.vercel.app/playground">Playground</a> · <a href="https://tactveil.vercel.app/verify">Verify it yourself</a> · <a href="https://tactveil.vercel.app/docs">Docs</a></p>
+<p align="center"><a href="https://tactveil.com">Website</a> · <a href="https://tactveil.com/playground">Playground</a> · <a href="https://tactveil.com/verify">Verify it yourself</a> · <a href="https://tactveil.com/docs">Docs</a></p>
 
 ## Check it without trusting us
 
-- **Live signing keys.** `curl https://tactveil.vercel.app/api/v1/keys` returns the issuer keys and a manifest signed with SLH-DSA (FIPS 205). [/verify](https://tactveil.vercel.app/verify) checks that signature in your browser with an independent implementation, and gives an OpenSSL script for your own machine.
+- **Live signing keys.** `curl https://tactveil.com/api/v1/keys` returns the issuer keys and a manifest signed with SLH-DSA (FIPS 205). [/verify](https://tactveil.com/verify) checks that signature in your browser with an independent implementation, and gives an OpenSSL script for your own machine.
 - **Every authorization is signed twice**, with Ed25519 and ML-DSA-65 (FIPS 204); verifiers require both. See [docs/protocol/authorization-token.md](docs/protocol/authorization-token.md).
 - **On-chain verifier on Solana mainnet:** [`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV). Source in [programs/tactveil-authorization](programs/tactveil-authorization).
 - **No biometric data, ever.** Face and fingerprint checks happen on the user's device; Tactveil stores public keys and signatures.

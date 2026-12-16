@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/tactveil/tactveil/security/advisories/new
     about: Please report vulnerabilities privately, not as public issues.
   - name: Documentation
-    url: https://tactveil.vercel.app/docs
+    url: https://tactveil.com/docs
     about: Quickstart, SDK and REST API reference.
