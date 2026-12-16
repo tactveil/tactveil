@@ -59,7 +59,7 @@ export function CreateProject() {
   const { pending, error, run } = useAction();
   const [name, setName] = useState("");
   const [env, setEnv] = useState<"test" | "live">("test");
-  const [origins, setOrigins] = useState("http://localhost:4000");
+  const [origins, setOrigins] = useState("");
   const [created, setCreated] = useState<{ projectId: string; publishableKey: string; secretKey: string } | null>(null);
 
   if (created) {
@@ -88,7 +88,7 @@ export function CreateProject() {
         </select>
       </Field>
       <Field label="Authorized origins" hint="Where your sign-in page runs, one per line. Passkeys are bound to this domain.">
-        <textarea className={`${inputClass} font-mono text-xs`} rows={3} value={origins} onChange={(e) => setOrigins(e.target.value)} required />
+        <textarea className={`${inputClass} font-mono text-xs`} rows={3} value={origins} onChange={(e) => setOrigins(e.target.value)} placeholder={"https://yourapp.com\nhttp://localhost:3000"} required />
       </Field>
       <Button type="submit" variant="primary" busy={pending} className="w-full">Create project</Button>
       <ErrorNote error={error} />
