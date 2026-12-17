@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @tactveil/web dev",
-    "build": "pnpm -r --filter ./packages/** build && pnpm --filter @tactveil/web build",
+    "build": "pnpm -r --filter './packages/**' build && pnpm --filter @tactveil/web build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "example": "pnpm --filter example-vanilla start"
