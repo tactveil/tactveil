@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Protocol: Solana verification", desc
 export default function Protocol() {
   return (
     <Page title="Verify authorizations on Solana" lead="For applications that need on-chain enforcement: a Solana program checks a Tactveil issuer signature over the exact action and burns a nullifier in the same transaction as the protected instruction.">
-      <p>Built with Anchor 1.2.2 and verified end to end on a Solana validator: a Tactveil-attested passkey approval is checked and burned on-chain in about 20,600 compute units, and a replay of the same approval is rejected.</p>
+      <p>Built with Anchor 1.2.2 and tested end to end on a local Solana validator: a Tactveil-attested passkey approval is checked and burned on-chain in about 20,600 compute units, and a replay of the same approval is rejected.</p>
       <h2>How verification works</h2>
       <ol>
         <li>Your backend verifies a TVA1 authorization as usual, then asks Tactveil for a Solana attestation: an Ed25519 signature over a 193-byte message.</li>

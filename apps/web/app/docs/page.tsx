@@ -144,7 +144,7 @@ await tv.verifyPrivateProof(p, { scope: "proposal-42" });  // scope comes from Y
         <p>Authorizations are signed with Ed25519 and ML-DSA-65, and <code>@tactveil/server</code> requires both by default. To change that, pass <code>requiredAlgs</code>; a token that omits a required algorithm fails with <code>downgrade</code>. Verify the key manifest against the SLH-DSA anchor from <code>/api/v1/keys</code> if you want to pin trust. Project policy can prefer or require ML-DSA passkeys; the credential algorithm is in every session and authorization. The algorithm inventory is in CRYPTOGRAPHY.md.</p>
 
         <h2 id="solana">Solana</h2>
-        <p>See <Link href="/protocol">Protocol</Link>. The program is not deployed yet.</p>
+        <p>See <Link href="/protocol">Protocol</Link>. The mainnet program is deployed. Production issuer configuration and a mainnet approval are pending.</p>
 
         <h2 id="api">REST API reference</h2>
         <p>Base path <code>/api/v1</code>. Responses are <code>{"{ data, requestId }"}</code> or <code>{"{ error: { code, message }, requestId }"}</code>. Machine-readable: <a href="/api/openapi">OpenAPI 3.1</a>.</p>
@@ -186,7 +186,7 @@ docker compose -f infrastructure/docker/compose.yml up --build`} />
         </ul>
 
         <h2 id="roadmap">On the roadmap</h2>
-        <p>Next up: hosted sign-in pages with OAuth 2.0 and PKCE, webhooks, organizations with multiple team members, usage-based billing, and a hosted Solana verifier on devnet and mainnet.</p>
+        <p>Next up: hosted sign-in pages with OAuth 2.0 and PKCE, webhooks, organizations with multiple team members, usage-based billing, and mainnet issuer configuration.</p>
       </article>
     </div>
     </div>

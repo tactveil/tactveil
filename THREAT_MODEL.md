@@ -22,7 +22,7 @@ Assets: issuer signing keys, project secret keys, sessions, credential public ke
 | Quantum adversary | ML-DSA-65 + SLH-DSA on issued artifacts; X25519MLKEM768 TLS | P-256 passkeys, Groth16 and Solana are classical | CRYPTOGRAPHY.md |
 | Malicious Solana instructions | Exact ed25519 offsets (same-instruction indices), issuer key, exact 193-byte message, PDAs | Tested end to end on a validator, including 8 adversarial cases | programs/…/README |
 | Malicious dependency | Pinned versions, lockfile, `pnpm audit` in CI, overrides for transitive advisories | Supply-chain compromise of a pinned version | CI |
-| Denial of service | Body limit 256 KB, rate limit 120/min per IP per route, bounded payload depth | Per-instance limiter; ZK verify ~5 ms CPU | — |
+| Denial of service | Body limit 256 KB, rate limit 120/min per IP per route, bounded payload depth | Shared PostgreSQL counters add database traffic. ZK verification consumes CPU | — |
 | Cross-application correlation | Per-project subjects; per-project HMAC device hashes; no global IDs | Same passkey provider across sites (outside our control) | — |
 | Malicious developer | Projects isolated; demo project separate; secret keys refused from browsers | A developer can see their own users' events | — |
 | Compromised browser | Out of scope for any web auth; the passkey still requires UV per approval | Malware can drive approvals the user confirms | — |

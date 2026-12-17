@@ -43,7 +43,7 @@ export default function Verify() {
     { claim: "The API is documented", check: <><Link href="/api/openapi" prefetch={false}>OpenAPI 3.1 document</Link>, generated from the same table that routes requests.</> },
     { claim: "The service is up", check: <><Link href="/status">Status</Link> runs live database and key checks on every load.</> },
     ...(programId
-      ? [{ claim: `Approvals are verified on Solana ${cluster}`, check: <a href={`https://explorer.solana.com/address/${programId}?cluster=${cluster}`}>Program {programId.slice(0, 8)}… on Solana Explorer</a> }]
+      ? [{ claim: `Verifier program on Solana ${cluster}`, check: <a href={`https://explorer.solana.com/address/${programId}?cluster=${cluster}`}>Program {programId.slice(0, 8)}… on Solana Explorer</a> }]
       : []),
     ...(repo ? [{ claim: "The code is open", check: <a href={repo}>Source repository</a> }] : []),
   ];

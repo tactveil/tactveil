@@ -243,9 +243,9 @@ export function SolanaDemo({ programId, cluster }: { programId: string | null; c
   if (!programId) {
     return (
       <div className="space-y-3 text-sm text-silver">
-        <Verdict ok={false}>Unavailable: no verifier program is deployed for this environment yet.</Verdict>
+        <p>This playground has no Solana verifier configured.</p>
         <p>
-          The Anchor program source (authorization registry, Ed25519 instruction introspection, nullifier accounts) is in <code className="font-mono text-xs">programs/tactveil-authorization</code>. It is verified on a local validator but not deployed to a public cluster yet, so there is nothing to submit here. Nothing on this page is simulated.
+          The Anchor program source (authorization registry, Ed25519 instruction introspection, nullifier accounts) is in <code className="font-mono text-xs">programs/tactveil-authorization</code>. The end-to-end approval and replay tests ran on a local validator. Mainnet issuer configuration is pending.
         </p>
       </div>
     );

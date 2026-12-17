@@ -17,7 +17,7 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 
 - **Live signing keys.** `curl https://tactveil.com/api/v1/keys` returns the issuer keys and a manifest signed with SLH-DSA (FIPS 205). [/verify](https://tactveil.com/verify) checks that signature in your browser with an independent implementation, and gives an OpenSSL script for your own machine.
 - **Every authorization is signed twice**, with Ed25519 and ML-DSA-65 (FIPS 204); verifiers require both. See [docs/protocol/authorization-token.md](docs/protocol/authorization-token.md).
-- **On-chain verifier on Solana mainnet:** [`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV). Source in [programs/tactveil-authorization](programs/tactveil-authorization).
+- **On-chain verifier on Solana mainnet:** [`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV). Production issuer initialization is pending. Approval and replay rejection have been verified on localnet. Source in [programs/tactveil-authorization](programs/tactveil-authorization).
 - **No biometric data, ever.** Face and fingerprint checks happen on the user's device; Tactveil stores public keys and signatures.
 
 ## Repositories
@@ -40,7 +40,7 @@ The component repositories are published from their folders here with full histo
 | `packages/sdk` | `@tactveil/sdk`: browser SDK (+ `@tactveil/sdk/react`) |
 | `packages/server` | `@tactveil/server`: server SDK and the TVA1 token verifier |
 | `packages/solana` | `@tactveil/solana`: message layout and instruction builder for the on-chain verifier |
-| `programs/tactveil-authorization` | Anchor program: deployed on Solana mainnet (`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`), tested end to end |
+| `programs/tactveil-authorization` | Anchor program: deployed on Solana mainnet (`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`), tested end to end on localnet |
 | `examples/vanilla-js` | A separate app (its own origin) that integrates Tactveil end to end |
 | `tests/e2e` | Browser acceptance, playground and accessibility tests |
 | `scripts/pq-tls.mjs` | Hybrid post-quantum TLS (X25519MLKEM768) negotiation and timing |
@@ -95,11 +95,14 @@ node tests/e2e/acceptance.mjs                    # example app integration
 node tests/e2e/auth-flows.mjs                    # dashboard passkey flows
 node tests/e2e/playground.mjs
 node tests/e2e/a11y.mjs                          # axe-core, WCAG 2.2 AA
+scripts/test-localnet.sh                         # after anchor build and program test dependency install
 node scripts/pq-tls.mjs                          # hybrid PQ TLS negotiation
 cd apps/web && node scripts/bench.mjs            # crypto baselines
 ```
 
 ## Production
+
+See the [deployment guide](docs/deployment.md) for database, proxy, TLS and recovery checks.
 
 ```bash
 export TACTVEIL_MASTER_KEY=$(openssl rand -base64 32)

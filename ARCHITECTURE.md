@@ -36,8 +36,8 @@ See docs/decisions. In short: a single deployable keeps operations simple; Postg
 
 ## Scaling path
 
-The service is stateless apart from the per-instance rate limiter and the in-process caches of decrypted issuer keys. Next steps:
-1. Move the rate limiter to a shared store.
-2. Use a managed Postgres with a connection pooler.
-3. Move issuer keys to KMS/HSM, replacing the `seal`/`open` envelope in `lib/crypto.ts`.
-4. Split `/api/v1` into its own deployment if traffic differs from the dashboard's.
+PostgreSQL coordinates API and dashboard authentication quotas across replicas. Each process caches decrypted issuer keys. See [deployment](docs/deployment.md) for proxy settings and recovery checks.
+
+1. Monitor pooled PostgreSQL connections and rate window write volume.
+2. Move issuer keys to KMS/HSM, replacing the `seal`/`open` envelope in `lib/crypto.ts`.
+3. Split `/api/v1` into its own deployment if traffic differs from the dashboard's.

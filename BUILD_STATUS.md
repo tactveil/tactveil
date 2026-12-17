@@ -1,4 +1,4 @@
-# Build status (15 December 2026)
+# Build status (17 December 2026)
 
 Legend: **Working**, verified by an automated test. **Built, untested**: the code exists but no test runs it. **Not built**: absent. Environment: macOS arm64, Node 26.14, OpenSSL 4.1.1, Chromium 160 headless with a CDP virtual authenticator.
 
@@ -27,7 +27,7 @@ Legend: **Working**, verified by an automated test. **Built, untested**: the cod
 | 19 | Dashboard shows real project activity | Working | step 19 |
 | 20 | Docs examples work without undocumented steps | Working for the quickstart and example app (followed by the E2E script) | `acceptance.mjs` |
 
-All of the above also pass against the production build (`next build && next start`), with CSP enabled.
+The browser suites ran against a local production build with CSP enabled, an isolated embedded database and a virtual authenticator.
 
 ## Modules
 
@@ -41,23 +41,25 @@ All of the above also pass against the production build (`next build && next sta
 | Private: in-circuit WebAuthn verification (higher assurance) | Not built (evaluated in ROADMAP) |
 | Quantum: ML-DSA-65 + Ed25519 hybrid tokens, SLH-DSA manifest, rotation and revocation (admin API), downgrade rejection, inventory | Working |
 | Quantum: NIST ACVP known-answer vectors | Not built |
-| Protocol: Anchor program, TS instruction builder, attestation endpoint `/api/v1/solana/attest` | Program deployed on mainnet (`8r79…42SV`); builder and endpoint working; config initialized once the site is live |
+| Protocol: Anchor program, TS instruction builder, attestation endpoint `/api/v1/solana/attest` | Program deployed on mainnet (`8r79…42SV`); builder and endpoint working; mainnet config account absent on 17 December |
 | Dashboard: projects, environments, keys (create/revoke), domains/RP ID, policies, users, credential revoke, export/delete user, private roots, events, Solana config, integration snippets | Working |
 | Dashboard: organizations with teams, webhooks, billing, usage graphs | Not built |
 | Website: every brief route, SEO metadata, canonical URLs, sitemap, robots, Open Graph image, JSON-LD | Working |
 | Playground: passkey, approval (+ browser re-verification), device, ZK, ML-DSA, ML-KEM | Working |
-| Playground: Solana | Shows an honest "not deployed" state |
+| Playground: Solana | Explorer link shown only when a program ID is configured |
 
-## Test totals
+## Verification on 17 December 2026
 
-- `packages/server`: 13 passed. `packages/solana`: 7 passed. `apps/web` integration: 20 passed (+1 Solana full-chain test, runs when a validator is available). Rust unit: 3 passed. Anchor localnet: 8 passed.
-- E2E acceptance: 12/12. Playground: pass. Accessibility (axe, WCAG 2.2 AA, 9 pages): 0 violations.
-- `pnpm audit --prod`: no known vulnerabilities (after the overrides in `pnpm-workspace.yaml`).
-- Internal security review: 10 confirmed findings, all fixed (docs/security/review-2026-12-15.md).
-- Not done: load tests beyond the 50-concurrent baseline, real-device passkey matrix, secret scan run locally (gitleaks configured in CI only), devnet deployment.
+- Workspace tests passed across the browser SDK (6), server SDK (15), Solana SDK (7) and web app (33). The additional full-chain test passed separately on a disposable local validator.
+- Rust unit tests passed (3), as did the Anchor suite (8). The local validator used the existing compiled program and IDL.
+- The production build, type checks, lint, 12 acceptance scenarios, six dashboard auth scenarios, playground and axe checks on ten pages passed.
+- The three packed SDKs installed into a clean temporary project. All entry points imported, including React.
+- The production dependency audit reported no known vulnerabilities. The [internal review](docs/security/review-2026-12-15.md) is separate from an external audit.
+- Public checks returned HTTP 200 for the site, capabilities and keys. A TLS 1.3 handshake with tactveil.com negotiated X25519MLKEM768.
 
-## Blockers
+## Remaining release work
 
-1. **Solana config**: the program is deployed on mainnet; initialize its config with the production issuer key once the site is live (`node apps/web/scripts/solana-mainnet.mjs init --origin <site>`).
-2. **npm publishing**: package names not verified or published; this needs your authorization.
-3. **Production infrastructure**: no hosting, domain, managed Postgres or KMS has been provisioned.
+1. Confirm the production trust anchor and issuer, initialize the deployed Solana verifier and record a mainnet approval and replay rejection. Localnet results do not establish mainnet operation.
+2. Publish the three SDKs with provenance and test a clean registry install. Public registry lookups returned 404.
+3. Before rolling out shared quotas, verify the proxy topology. Test recovery, monitoring, key custody and scaling under production-like traffic. See [deployment](docs/deployment.md).
+4. Complete physical-device passkey testing and independent security review.
