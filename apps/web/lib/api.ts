@@ -16,7 +16,7 @@ const json: z.ZodType<JsonValue> = z.lazy(() =>
   z.union([z.string().max(4096), z.number().int(), z.boolean(), z.null(), z.array(json).max(64), z.record(z.string().max(64), json)]),
 );
 /** Payloads are part of what users approve: keep them small. 8 KB canonical JSON at most. */
-const payloadJson = json.refine((v) => JSON.stringify(v).length <= 8192, "payload must be at most 8 KB");
+const payloadJson = json.refine((v) => Buffer.byteLength(JSON.stringify(v)) <= 8192, "payload must be at most 8 KB");
 const action = z.string().regex(/^[a-z][a-z0-9_.:-]{0,63}$/);
 const device = z.object({ visitorId: z.string().max(64), confidence: z.number().min(0).max(1) }).optional();
 const token = z.string().min(10).max(16_384);
@@ -178,7 +178,7 @@ export const endpoints: Record<string, Endpoint> = {
     auth: "secret",
     run: async ({ req }) => {
       const p = await projectFromSecret(req);
-      const b = await body(req, z.object({ token, action, payload: json }));
+      const b = await body(req, z.object({ token, action, payload: payloadJson }));
       const digest = actionDigest(p.id, b.action, b.payload);
       const { keys } = await publishedKeys();
       let claims;
@@ -197,7 +197,7 @@ export const endpoints: Record<string, Endpoint> = {
       const p = await projectFromSecret(req);
       if (!p.solana_program_id || !p.solana_cluster) throw new ApiError(400, "solana_not_configured", "set a Solana cluster and program ID for this project first");
       const base58 = z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
-      const b = await body(req, z.object({ token, action, payload: json, authority: base58, recipient: base58 }));
+      const b = await body(req, z.object({ token, action, payload: payloadJson, authority: base58, recipient: base58 }));
       const digest = actionDigest(p.id, b.action, b.payload);
       const { keys } = await publishedKeys();
       let claims;
@@ -225,7 +225,7 @@ export const endpoints: Record<string, Endpoint> = {
     auth: "secret",
     run: async ({ req }) => {
       const p = await projectFromSecret(req);
-      const b = await body(req, z.object({ challengeId: z.string().max(100), action, payload: json, proof: obj, expectedScope: z.string().max(128).optional() }));
+      const b = await body(req, z.object({ challengeId: z.string().max(100), action, payload: payloadJson, proof: obj, expectedScope: z.string().max(128).optional() }));
       return priv.verifyPrivate(p, b);
     },
   },

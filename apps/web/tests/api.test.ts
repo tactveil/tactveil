@@ -273,3 +273,9 @@ describe("issuer key lifecycle", () => {
     }
   });
 });
+
+it("enforces the approval payload cap in UTF-8 bytes", async () => {
+  const res = await client(A, "authorization/options", { action: "transfer", payload: { memo: "界".repeat(3000) } });
+  expect(res.status).toBe(400);
+  expect(res.error?.code).toBe("invalid_request");
+});
