@@ -3,7 +3,7 @@
 **Status:** built with Anchor 1.2.2 (anchor-lang 1.2.2) and Solana CLI 4.x. 3 Rust unit tests and
 8 localnet integration tests pass, plus a full-chain test (`apps/web/tests/solana.e2e.test.ts`) in which
 Tactveil's real issuer key attests a passkey approval that this program verifies (20,639 compute units).
-Deployed to Solana mainnet on 16 December 2026: program `8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV` (slot 482137518, upgrade authority `8dvTxJmHtEkBR5TXgkZtqzKu6gXirBCo7bT9bFaNFSL`). Its config is initialized with the production issuer key once the website is live.
+Deployed to Solana mainnet on 16 December 2026: program `8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV` (slot 482137518, upgrade authority `8dvTxJmHtEkBR5TXgkZtqzKu6gXirBCo7bT9bFaNFSL`). The mainnet config account was absent on 17 December 2026. Production issuer initialization is pending.
 
 Program id (keypair in `target/deploy/`, not committed): `8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`.
 
@@ -21,10 +21,9 @@ anchor build                        # first build on a new machine: then `anchor
 cargo test -p tactveil_authorization  # Rust unit tests (parser, message layout)
 anchor test --validator legacy      # solana-test-validator + tests/tactveil-authorization.ts
 
-# full chain with the Tactveil API (from apps/web), against a local validator:
-solana-test-validator --reset --upgradeable-program 8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV \
-  target/deploy/tactveil_authorization.so ~/.config/solana/id.json
-TACTVEIL_SOLANA_RPC=http://127.0.0.1:8899 pnpm vitest run tests/solana.e2e.test.ts
+# From this directory in the monorepo, run Anchor and the full API flow
+# using a disposable wallet, validator and ledger on loopback.
+../../scripts/test-localnet.sh
 
 # devnet (needs ~2 devnet SOL in the wallet: https://faucet.solana.com)
 solana program deploy -u devnet --program-id target/deploy/tactveil_authorization-keypair.json \

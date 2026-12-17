@@ -1,8 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { homedir } from "node:os";
-import path from "node:path";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction, TransactionInstruction, sendAndConfirmTransaction } from "@solana/web3.js";
 import { buildVerifyInstructions, findConfigPda, findNullifierPda, CLUSTER_TAG } from "@tactveil/solana";
 import { many } from "@/lib/db";
@@ -12,9 +10,7 @@ import { approve, server, signUp, tenant } from "./helpers";
  * Full chain on a real Solana validator: passkey approval → TVA1 → Tactveil /solana/attest
  * (signed with the real issuer Ed25519 key) → ed25519 precompile + verify_and_consume on-chain.
  *
- * Runs only when TACTVEIL_SOLANA_RPC is set, e.g.:
- *   solana-test-validator --reset --upgradeable-program <PROGRAM_ID> target/deploy/tactveil_authorization.so ~/.config/solana/id.json
- *   TACTVEIL_SOLANA_RPC=http://127.0.0.1:8899 TACTVEIL_SOLANA_PROGRAM_ID=<PROGRAM_ID> pnpm vitest run tests/solana.e2e.test.ts
+ * Run with scripts/test-localnet.sh and a disposable local validator wallet.
  */
 const RPC = process.env.TACTVEIL_SOLANA_RPC;
 const PROGRAM_ID = process.env.TACTVEIL_SOLANA_PROGRAM_ID ?? "8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV";
@@ -24,8 +20,14 @@ const discriminator = (name: string) => createHash("sha256").update(`global:${na
 
 describe.skipIf(!RPC)("solana verification (localnet)", () => {
   it("verifies a Tactveil-attested authorization on-chain and rejects its replay", async () => {
+    const url = new URL(RPC!);
+    if (url.protocol !== "http:" || !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)) {
+      throw new Error("Solana integration tests require a local validator");
+    }
+    const keyfile = process.env.TACTVEIL_TEST_WALLET;
+    if (!keyfile) throw new Error("Set TACTVEIL_TEST_WALLET to a disposable localnet keypair");
     const conn = new Connection(RPC!, "confirmed");
-    const wallet = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path.join(homedir(), ".config/solana/id.json"), "utf8"))));
+    const wallet = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(keyfile, "utf8"))));
     const programId = new PublicKey(PROGRAM_ID);
     const config = findConfigPda(programId);
 
