@@ -46,7 +46,7 @@ export function ceremonyNotice(mode: AuthMode, error: unknown): AuthNotice {
 export function serverNotice(code: string | undefined, message: string): AuthNotice {
   if (code === "credential_unknown") {
     return {
-      text: "That passkey isn't linked to a Tactveil account (it may belong to an account that was deleted). Create a new account, and you can remove the old passkey from your password manager.",
+      text: "That passkey isn't linked to a Tactveil account. It may be a playground passkey. Choose your dashboard passkey or create an account.",
       suggestSignup: true,
     };
   }

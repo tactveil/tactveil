@@ -70,7 +70,7 @@ await step("sign-in returns to the dashboard page that was asked for", async () 
 });
 
 await step("a passkey that belongs to no dashboard account is explained, not a dead end", async () => {
-  const { context, page } = await session();
+  const { context, page, cdp, authenticatorId } = await session();
   // A playground passkey lives on the same domain but is not a developer account.
   await page.goto(`${API}/playground`);
   await page.getByRole("button", { name: "Create a temporary passkey" }).click();
@@ -79,6 +79,11 @@ await step("a passkey that belongs to no dashboard account is explained, not a d
   await page.getByRole("button", { name: "Sign in with a passkey" }).click();
   await page.getByText(/isn't linked to a Tactveil account/).waitFor({ timeout: 30_000 });
   assert.ok(await page.getByRole("alert").getByRole("link", { name: "Create an account" }).isVisible());
+  const { credentials } = await cdp.send("WebAuthn.getCredentials", { authenticatorId });
+  assert.equal(credentials.length, 1, "dashboard sign-in must preserve the playground passkey");
+  await page.goto(`${API}/playground`);
+  await page.getByRole("button", { name: "Sign in with it" }).click();
+  await page.getByText("Signed in. The backend").waitFor({ timeout: 30_000 });
   await context.close();
 });
 

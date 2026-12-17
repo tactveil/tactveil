@@ -29,12 +29,6 @@ const isAbort = (e: unknown) => {
   return err?.name === "AbortError" || err?.code === "ERROR_CEREMONY_ABORTED";
 };
 
-/** Tells the password manager a passkey no longer has an account (WebAuthn Signal API, where supported). */
-async function forgetPasskey(rpId: string, credentialId: string) {
-  const api = globalThis.PublicKeyCredential as unknown as { signalUnknownCredential?: (o: { rpId: string; credentialId: string }) => Promise<void> };
-  await api?.signalUnknownCredential?.({ rpId, credentialId }).catch(() => {});
-}
-
 export function DeveloperAuth({ mode, next = "/dashboard" }: { mode: AuthMode; next?: string }) {
   const router = useRouter();
   const support = useSyncExternalStore(noSubscribe, clientSupport, () => "ok" as Support);
@@ -43,13 +37,13 @@ export function DeveloperAuth({ mode, next = "/dashboard" }: { mode: AuthMode; n
   const [notice, setNotice] = useState<AuthNotice | null>(null);
   const [autofill, setAutofill] = useState(false);
   const [platform, setPlatform] = useState<boolean | null>(null);
-  const last = useRef<{ rpId: string; credentialId: string } | null>(null);
+  const manualLogin = useRef(false);
 
   const report = useCallback(
     (e: unknown) => {
       const err = e as { name?: string; code?: string; message?: string };
       if (err?.name === "ServerResult") {
-        if (err.code === "credential_unknown" && last.current) void forgetPasskey(last.current.rpId, last.current.credentialId);
+        // Playground and dashboard share an RP. A dashboard miss cannot invalidate the passkey.
         setNotice(serverNotice(err.code, err.message ?? ""));
       } else {
         setNotice(ceremonyNotice(mode, e));
@@ -61,8 +55,9 @@ export function DeveloperAuth({ mode, next = "/dashboard" }: { mode: AuthMode; n
   const signIn = useCallback(
     async (useBrowserAutofill: boolean) => {
       const o = unwrap(await developerLoginOptions());
+      if (useBrowserAutofill && manualLogin.current) return;
       const response = await startAuthentication({ optionsJSON: o.options, useBrowserAutofill });
-      last.current = { rpId: o.options.rpId ?? location.hostname, credentialId: response.id };
+      if (useBrowserAutofill && manualLogin.current) return;
       unwrap(await developerLoginVerify(o.challengeId, response));
       router.push(next);
       router.refresh();
@@ -76,13 +71,13 @@ export function DeveloperAuth({ mode, next = "/dashboard" }: { mode: AuthMode; n
     let live = true;
     void (async () => {
       if (!(await browserSupportsWebAuthnAutofill())) return;
-      if (!live) return;
+      if (!live || manualLogin.current) return;
       setAutofill(true);
       try {
         await signIn(true);
       } catch (e) {
         // Autofill is silent by design; only a server answer (for a passkey the person picked) is worth showing.
-        if (live && !isAbort(e) && (e as { name?: string })?.name === "ServerResult") report(e);
+        if (live && !manualLogin.current && !isAbort(e) && (e as { name?: string })?.name === "ServerResult") report(e);
       }
     })();
     return () => {
@@ -112,6 +107,7 @@ export function DeveloperAuth({ mode, next = "/dashboard" }: { mode: AuthMode; n
         router.push("/dashboard");
         router.refresh();
       } else {
+        manualLogin.current = true;
         await signIn(false);
       }
     } catch (err) {
