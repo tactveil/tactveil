@@ -1,10 +1,11 @@
 "use server";
+import { headers } from "next/headers";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import { many, one } from "@/lib/db";
 import { randomId } from "@/lib/crypto";
-import { ApiError } from "@/lib/http";
+import { ApiError, clientIp, limit } from "@/lib/http";
 import { authenticationOptions, registrationOptions, verifyAssertion, verifyRegistration } from "@/lib/passkeys";
 import { dashboardRp, endDeveloperSession, insertKeys, ownedProject, requireDeveloper, startDeveloperSession } from "@/lib/developer";
 import { logEvent } from "@/lib/tenancy";
@@ -26,8 +27,15 @@ async function act<T>(fn: () => Promise<T>): Promise<Result<T>> {
 
 // ---------------- developer sign up / sign in (passkeys on Tactveil's own RP) ----------------
 
-export async function developerSignupOptions(displayName: string) {
+function authAction<T>(fn: () => Promise<T>) {
   return act(async () => {
+    await limit("dashboard-auth", clientIp({ headers: await headers() }), 120);
+    return fn();
+  });
+}
+
+export async function developerSignupOptions(displayName: string) {
+  return authAction(async () => {
     const name = z.string().trim().min(1).max(64).parse(displayName);
     const user = { id: randomId("dev"), handle: randomBytes(32).toString("base64url"), label: name };
     return registrationOptions(dashboardRp(), user, [], { payload: { name, handle: user.handle } });
@@ -35,7 +43,7 @@ export async function developerSignupOptions(displayName: string) {
 }
 
 export async function developerSignupVerify(challengeId: string, response: RegistrationResponseJSON) {
-  return act(async () => {
+  return authAction(async () => {
     const v = await verifyRegistration(dashboardRp(), challengeId, response);
     const { name } = v.challenge.payload as { name: string };
     const devId = v.challenge.user_id!;
@@ -50,11 +58,11 @@ export async function developerSignupVerify(challengeId: string, response: Regis
 }
 
 export async function developerLoginOptions() {
-  return act(() => authenticationOptions(dashboardRp(), "authenticate"));
+  return authAction(() => authenticationOptions(dashboardRp(), "authenticate"));
 }
 
 export async function developerLoginVerify(challengeId: string, response: AuthenticationResponseJSON) {
-  return act(async () => {
+  return authAction(async () => {
     const v = await verifyAssertion(dashboardRp(), "authenticate", challengeId, response, (id) =>
       one(`SELECT id, developer_id AS user_id, public_key, counter, transports, alg FROM developer_credentials WHERE id=$1`, [id]),
     );

@@ -189,3 +189,11 @@ CREATE TABLE IF NOT EXISTS events (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS events_project_time ON events(project_id, created_at DESC);
+
+-- Global ingress quotas shared by all replicas. Bucket IDs are keyed digests.
+CREATE TABLE IF NOT EXISTS rate_windows (
+  bucket text PRIMARY KEY,
+  expires_at timestamptz NOT NULL,
+  hits integer NOT NULL
+);
+CREATE INDEX IF NOT EXISTS rate_windows_expiry ON rate_windows(expires_at);

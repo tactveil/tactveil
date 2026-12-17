@@ -1,4 +1,7 @@
 import "server-only";
+import { isIP } from "node:net";
+import { one, many } from "./db";
+import { rateBucket } from "./crypto";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
@@ -20,15 +23,15 @@ export const conflict = (code: string, message: string) => new ApiError(409, cod
 
 type Handler<C> = (req: Request, ctx: C, meta: { requestId: string; cors: Headers }) => Promise<unknown>;
 
-export interface RouteOptions {
+export interface RouteOptions<C> {
   /** public browser endpoint: CORS reflected only for origins the project allows (set by the handler) */
   cors?: boolean;
   /** requests per minute per client IP for this route */
-  rateLimit?: number;
+  rateLimit?: { max: number; scope: string | ((ctx: C) => Promise<string>) };
 }
 
 /** Wraps a route: request id, uniform envelope {data}|{error}, error mapping, rate limiting. */
-export function route<C = unknown>(fn: Handler<C>, opts: RouteOptions = {}) {
+export function route<C = unknown>(fn: Handler<C>, opts: RouteOptions<C> = {}) {
   return async (req: Request, ctx: C): Promise<Response> => {
     const requestId = randomUUID();
     const cors = new Headers();
@@ -38,7 +41,10 @@ export function route<C = unknown>(fn: Handler<C>, opts: RouteOptions = {}) {
       return h;
     };
     try {
-      if (opts.rateLimit) limit(`${new URL(req.url).pathname}|${clientIp(req)}`, opts.rateLimit);
+      if (opts.rateLimit) {
+        const { max, scope } = opts.rateLimit;
+        await limit(typeof scope === "string" ? scope : await scope(ctx), clientIp(req), max);
+      }
       const data = await fn(req, ctx, { requestId, cors });
       return Response.json({ data, requestId }, { headers: headers(cors) });
     } catch (e) {
@@ -102,29 +108,31 @@ export async function body<T extends z.ZodType>(req: Request, schema: T): Promis
  * appends to it: set TACTVEIL_TRUSTED_PROXIES to the number of proxies in front of this server
  * (e.g. 1 behind one load balancer) and the address that proxy saw is used.
  */
-export function clientIp(req: Request): string {
+export function clientIp(req: Pick<Request, "headers">): string {
   const hops = Number(process.env.TACTVEIL_TRUSTED_PROXIES ?? 0);
-  if (hops > 0) {
-    const chain = (req.headers.get("x-forwarded-for") ?? "").split(",").map((x) => x.trim()).filter(Boolean);
-    const ip = chain[chain.length - hops];
-    if (ip) return ip;
-  }
-  return req.headers.get("x-real-ip") ?? "direct";
+  if (!Number.isSafeInteger(hops) || hops < 1) return "direct";
+  const chain = (req.headers.get("x-forwarded-for") ?? "").split(",");
+  const ip = chain[chain.length - hops]?.trim();
+  if (!ip || ip.includes("%") || !isIP(ip)) return "direct";
+  return isIP(ip) === 6 ? new URL(`http://[${ip}]/`).hostname : ip;
 }
 
-// shortcut: per-instance fixed window; move to Redis/Upstash when running more than one instance.
-const windows = new Map<string, { start: number; count: number }>();
-export function limit(key: string, perMinute: number): void {
-  const now = Date.now();
-  const w = windows.get(key);
-  if (!w || now - w.start > 60_000) {
-    if (windows.size > 50_000) {
-      // evict expired windows only; never reset clients that are still being limited
-      for (const [k, v] of windows) if (now - v.start > 60_000) windows.delete(k);
-    }
-    windows.set(key, { start: now, count: 1 });
-    return;
+// A single database statement admits at most max requests in each 60-second window.
+export async function limit(scope: string, ip: string, max: number): Promise<void> {
+  const admitted = await one(
+    `INSERT INTO rate_windows (bucket, expires_at, hits)
+     VALUES ($1, now() + interval '60 seconds', 1)
+     ON CONFLICT (bucket) DO UPDATE SET
+       hits = CASE WHEN rate_windows.expires_at <= now() THEN 1 ELSE rate_windows.hits + 1 END,
+       expires_at = CASE WHEN rate_windows.expires_at <= now() THEN excluded.expires_at ELSE rate_windows.expires_at END
+     WHERE rate_windows.expires_at <= now() OR rate_windows.hits < $2
+     RETURNING hits`,
+    [rateBucket(scope, ip), max],
+  );
+  if (!admitted) throw new ApiError(429, "rate_limited", "too many requests; retry in a minute");
+  // Amortize bounded cleanup and recheck expiry so a concurrent reset survives.
+  if (Math.random() < 0.01) {
+    await many(`DELETE FROM rate_windows WHERE expires_at <= now() AND bucket IN
+      (SELECT bucket FROM rate_windows WHERE expires_at <= now() ORDER BY expires_at LIMIT 500)`);
   }
-  w.count += 1;
-  if (w.count > perMinute) throw new ApiError(429, "rate_limited", "too many requests; retry in a minute");
 }

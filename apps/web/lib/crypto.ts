@@ -3,6 +3,7 @@ import {
   createCipheriv,
   createDecipheriv,
   createHash,
+  createHmac,
   createPrivateKey,
   generateKeyPairSync,
   hkdfSync,
@@ -68,6 +69,10 @@ export function open(sealed: Buffer, purpose: string, aad: string): Buffer {
 /** Project-scoped HMAC key, used to turn device identifiers into per-project pseudonyms. */
 export function projectSalt(projectId: string): Buffer {
   return dataKey(`device-salt/${projectId}`);
+}
+
+export function rateBucket(scope: string, ip: string): string {
+  return createHmac("sha256", dataKey("rate-limit")).update(JSON.stringify([scope, ip])).digest("hex");
 }
 
 // ---------- issuer keys ----------

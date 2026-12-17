@@ -37,7 +37,7 @@ export default function Security() {
       <p>An attacker controlling Tactveil&apos;s servers and issuer keys could mint authorizations and sessions for any project, link private-credential enrollments to users, and alter group roots. They could not obtain users&apos; passkey private keys or biometric data, which never leave devices, or users&apos; private membership secrets, which stay in browsers. For that reason, applications that cannot accept issuer trust should verify the raw WebAuthn assertion themselves (its challenge commits to the action digest), and pin the SLH-DSA anchor to detect key substitution.</p>
       <h2>Known limitations</h2>
       <ul>
-        <li>Rate limiting is per server instance until a shared store is configured.</li>
+        <li>API and dashboard sign-in limits are shared by instances connected to the same PostgreSQL database.</li>
         <li>A membership proof does not prove a fresh biometric check.</li>
         <li>Device risk depends on browser characteristics that users can change or spoof.</li>
       </ul>

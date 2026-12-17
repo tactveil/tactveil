@@ -55,5 +55,5 @@ export const POST = route<Ctx>(
         throw notFound();
     }
   },
-  { rateLimit: 60 },
+  { rateLimit: { max: 60, scope: "playground" } },
 );

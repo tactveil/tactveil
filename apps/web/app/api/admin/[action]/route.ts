@@ -28,5 +28,5 @@ export const POST = route<Ctx>(
         throw notFound();
     }
   },
-  { rateLimit: 10 },
+  { rateLimit: { max: 10, scope: "admin" } },
 );
