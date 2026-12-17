@@ -9,7 +9,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 26 }
       - run: corepack enable && pnpm install --frozen-lockfile
-      - run: pnpm --filter @tactveil/sdk build
+      - run: pnpm -r --filter './packages/**' build
+      - run: pnpm --filter @tactveil/web lint
       - run: pnpm -r typecheck
       - run: pnpm -r test
       - run: pnpm --filter @tactveil/web build
@@ -24,8 +25,15 @@ jobs:
       - run: corepack enable && pnpm install --frozen-lockfile
       - run: pnpm --filter @tactveil/sdk build && pnpm exec playwright install --with-deps chromium
       - run: pnpm --filter @tactveil/web build
-      - run: (cd apps/web && TACTVEIL_ALLOW_EMBEDDED_DB=1 TACTVEIL_MASTER_KEY=$(openssl rand -base64 32) pnpm start &) && npx wait-on http://localhost:3000/api/v1/capabilities
+      - name: Start isolated production server
+        working-directory: apps/web
+        run: |
+          TACTVEIL_ALLOW_EMBEDDED_DB=1 PGLITE_DIR=memory:// TACTVEIL_MASTER_KEY=$(openssl rand -base64 32) pnpm start &
+          curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-connrefused http://localhost:3000/api/v1/capabilities -o /dev/null
       - run: node tests/e2e/acceptance.mjs
+      - run: node tests/e2e/auth-flows.mjs
+      - run: node tests/e2e/playground.mjs
+      - run: node tests/e2e/a11y.mjs
   secrets:
     runs-on: ubuntu-latest
     steps:
