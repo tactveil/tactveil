@@ -83,10 +83,16 @@ Full docs: `/docs` on a running instance. API spec: `/api/openapi`.
 
 ## Tests
 
+Run the browser suites in a second terminal while `pnpm dev` is running.
+The dashboard auth suite uses a virtual authenticator to cover registration,
+sign-in, return URLs, missing passkeys, failed registration and in-app browsers.
+
 ```bash
+pnpm --filter @tactveil/web lint
 pnpm -r typecheck
 pnpm -r test                                     # unit + API integration (embedded Postgres)
-node tests/e2e/acceptance.mjs                    # needs `pnpm dev`; real Chromium, virtual authenticator
+node tests/e2e/acceptance.mjs                    # example app integration
+node tests/e2e/auth-flows.mjs                    # dashboard passkey flows
 node tests/e2e/playground.mjs
 node tests/e2e/a11y.mjs                          # axe-core, WCAG 2.2 AA
 node scripts/pq-tls.mjs                          # hybrid PQ TLS negotiation
