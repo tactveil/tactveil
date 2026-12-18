@@ -1,10 +1,12 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction, TransactionInstruction, sendAndConfirmTransaction } from "@solana/web3.js";
-import { buildVerifyInstructions, findConfigPda, findNullifierPda, CLUSTER_TAG } from "@tactveil/solana";
+import { GET, POST } from "@/app/api/v1/[...path]/route";
+import { TactveilServer } from "@tactveil/server";
+import { buildAttestationInstructions, findConfigPda, findNullifierPda, CLUSTER_TAG } from "@tactveil/solana";
 import { many } from "@/lib/db";
-import { approve, server, signUp, tenant } from "./helpers";
+import { approve, signUp, tenant } from "./helpers";
 
 /**
  * Full chain on a real Solana validator: passkey approval → TVA1 → Tactveil /solana/attest
@@ -34,11 +36,26 @@ describe.skipIf(!RPC)("solana verification (localnet)", () => {
     // 1. Real Tactveil flow: passkey approval, then issuer attestation.
     const t = await tenant(`sol${Date.now()}`);
     await many(`UPDATE projects SET solana_cluster='localnet', solana_program_id=$2 WHERE id=$1`, [t.id, PROGRAM_ID]);
-    const { a } = await signUp(t);
+    const { a, subject } = await signUp(t);
     const recipient = Keypair.generate().publicKey;
     const payload = { amountMinor: "1000", recipient: recipient.toBase58() };
     const token = await approve(t, a, "approve_transaction", payload);
-    const att = (await server(t, "solana/attest", { token, action: "approve_transaction", payload, authority: wallet.publicKey.toBase58(), recipient: recipient.toBase58() })).data;
+    const api = new TactveilServer({ secretKey: t.sk, baseUrl: "http://localhost" });
+    const expected = { subject, action: "approve_transaction", payload, authority: wallet.publicKey.toBase58(), recipient: recipient.toBase58() };
+    // Route SDK requests through the actual API against the isolated test database.
+    const request = vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
+      const req = new Request(url, init);
+      const path = new URL(req.url).pathname.split("/").slice(3);
+      return (req.method === "GET" ? GET : POST)(req, { params: Promise.resolve({ path }) });
+    });
+    const att = await (async () => {
+      try {
+        await expect(api.attestSolana(token, { ...expected, subject: "other" })).rejects.toMatchObject({ code: "wrong_subject" });
+        return await api.attestSolana(token, expected);
+      } finally {
+        request.mockRestore();
+      }
+    })();
     const issuer = Buffer.from(att.issuerPublicKey, "hex");
 
     // 2. Point the on-chain config at Tactveil's issuer key (initialize once, else admin set_issuer).
@@ -64,9 +81,8 @@ describe.skipIf(!RPC)("solana verification (localnet)", () => {
     await sendAndConfirmTransaction(conn, new Transaction().add(setup), [wallet]);
 
     // 3. Submit the attestation exactly as an integrating dApp would.
-    const ixs = buildVerifyInstructions({
-      programId, clusterTag: att.clusterTag, actionDigest: att.actionDigest, authority: wallet.publicKey, recipient,
-      nonce: att.nonce, expiresAt: att.expiresAt, issuerPublicKey: issuer, signature: Buffer.from(att.signature, "hex"),
+    const ixs = buildAttestationInstructions(att, {
+      programId, clusterTag: CLUSTER_TAG.localnet, authority: wallet.publicKey, recipient,
     });
     const sig = await sendAndConfirmTransaction(conn, new Transaction().add(...ixs), [wallet]);
     const tx = await conn.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
