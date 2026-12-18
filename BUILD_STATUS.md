@@ -1,8 +1,80 @@
-# Build status (17 December 2026)
+# Tactveil project and SDK release report
 
-Legend: **Working**, verified by an automated test. **Built, untested**: the code exists but no test runs it. **Not built**: absent. Environment: macOS arm64, Node 26.14, OpenSSL 4.1.1, Chromium 160 headless with a CDP virtual authenticator.
+**Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. Public npm distribution and production Solana approvals remain open. A GitHub push does not deploy the web service.
 
-## Acceptance criteria (product brief §19)
+This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks use the newer source revision.
+
+## What the platform does
+
+A developer creates a project, registers trusted origins and receives separate browser and backend keys. A user registers a passkey and signs in. The application backend exchanges a short-lived code for a session. For a sensitive action, the user approves a digest of the project, action and payload. The backend checks the signed approval against the intended transaction and signed-in user before spending it once.
+
+| Component | Implemented behavior | Boundary |
+|---|---|---|
+| Authentication | Discoverable passkeys, multiple credentials, enrollment tokens, session exchange and revocation | Recovery decisions belong to the integrating application. Browser tests use a virtual authenticator. |
+| Action verification | TVA1 tokens, policy versions, action digest validation and atomic consumption | Offline signature verification alone cannot enforce single use. |
+| Device recognition | Consent-gated FingerprintJS, project-specific HMAC and retention controls | Device recognition supplies a risk signal. It cannot establish identity. |
+| Private authorization | Semaphore v4 group membership, Groth16 proofs, revocation roots and scoped nullifiers | Membership does not prove a fresh passkey ceremony. |
+| Signing and key distribution | Ed25519 plus ML-DSA-65 approvals, SLH-DSA key manifests, issuer rotation and revocation | P-256, Ed25519, Groth16 and Solana signatures provide classical guarantees. ML-KEM is demonstrated separately. |
+| Solana | Ed25519 precompile, Anchor verifier, authority and recipient binding, nullifier accounts | The local flow passed. Mainnet initialization and an approval transaction remain outstanding. |
+| Developer experience | Dashboard, playground, public verification, API docs, OpenAPI, vanilla JavaScript example | The dashboard supports individual developers. Team roles and billing remain planned. |
+
+## Architecture and recent fixes
+
+The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a Rust Anchor program. The service defines 21 v1 endpoints in [one table](apps/web/lib/api.ts). PostgreSQL stores tenant records, issuer metadata, authorization state and shared request limits. Development uses embedded PGlite. The browser receives a publishable key. Secret keys stay on the application backend.
+
+| Earlier issue | Resolution in the repository |
+|---|---|
+| SDK defaults targeted an unreachable subdomain | Both HTTP clients now default to `https://tactveil.com`. Custom origins remain supported. |
+| Build command expanded the workspace glob and skipped a usable Solana distribution | The root script quotes the filter. All three packages build JavaScript and declarations. |
+| Dashboard sign-in could invalidate a playground passkey | A dashboard lookup miss preserves the credential. The regression test signs back into the playground. |
+| Request limits varied by replica | PostgreSQL coordinates API and dashboard authentication quotas. Forwarded addresses require configured trusted proxy hops. |
+| Multibyte payloads exceeded the documented limit | The API checks the 8 KiB limit in UTF-8 bytes. |
+| Local chain tests depended on an operator wallet | The test runner creates a disposable wallet and ledger and uses a loopback validator. |
+| Release claims and test coverage drifted | Documentation separates mainnet deployment from local validation. CI covers lint, package builds, passkeys, acceptance, playground, accessibility, Rust and secret scanning. |
+
+## SDK changes in this revision
+
+| Package and standalone commit | Fix and effect |
+|---|---|
+| [Browser SDK · 38f2090](https://github.com/tactveil/tactveil-sdk/commit/38f20900c6ba8cbfac0a181017018e9058b8d163) | A blocked credential-hint write no longer discards a successful sign-in code. The client can keep a hint in memory. Private enrollment checks storage availability before prompting. Missing response data produces a typed error. Source now uses erasable TypeScript. |
+| [Server SDK · 4d41b10](https://github.com/tactveil/tactveil-server/commit/4d41b10201d214700a10bf7c680475630b81d4aa) | `attestSolana` verifies the approval and expected subject before the API spends it. The SDK exposes the wire response and private proof types, includes device confidence and rejects empty success envelopes. |
+| [Solana SDK · e1b3394](https://github.com/tactveil/tactveil-solana/commit/e1b3394b9a91402e307f4d60103553d0719db216) | `buildAttestationInstructions` accepts the API hex response, checks the expected program, cluster and reconstructed message, and decodes the issuer key and signature. The existing raw-byte builder remains available. |
+
+**Using the new flow.** Choose the spending path once. For an off-chain action, call `verifyAuthorization` with the session subject. For an on-chain action, call `attestSolana` instead. Derive the recipient and authority from the intended operation and include the destination in the approved payload. Pass the response and expected accounts to `buildAttestationInstructions`. Keep the two instructions adjacent. The on-chain verifier checks the issuer signature. See the [full integration test](apps/web/tests/solana.e2e.test.ts).
+
+**Installation.** Run `pnpm install --frozen-lockfile` and `pnpm -r --filter './packages/**' build` from the repository root. Run `pnpm pack` inside each package directory. Install the generated tarballs into the consumer application. The browser package includes the optional React entry point. The successful local install does not establish npm availability.
+
+## Verification and evidence
+
+| Check | Outcome | Scope |
+|---|---|---|
+| Workspace tests | 66 passed | Browser 8, server 17, Solana 8, web 33. The validator-only case ran separately. |
+| Full-chain test | 1 passed | Passkey approval, wrong subject rejected before consumption, API attestation, both SDKs, validator acceptance and replay rejection |
+| Anchor tests | 8 passed | Disposable local validator using the existing compiled program and IDL |
+| Consumer install | Passed | Three tarballs, four runtime entry points, strict TypeScript 5.9.3 with NodeNext and React 19 |
+| Type checks and lint | Passed | Workspace TypeScript and web ESLint |
+| Previous [CI baseline](https://github.com/tactveil/tactveil/actions/runs/50105923901) | Passed | Production build, 12 acceptance checks, six dashboard scenarios, playground, ten accessibility pages, Rust tests, dependency audit and secret scanning |
+| Public service checks on 17 December | Passed | Homepage, capabilities and signing keys returned HTTP 200. A TLS 1.3 handshake negotiated X25519MLKEM768. |
+| Mainnet check on 17 December | Incomplete | [Program](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV) executable, config account absent. No mainnet approval verified. |
+
+## Remaining work in priority order
+
+| Priority | Work | Evidence needed to close |
+|---|---|---|
+| P0 | Deploy the updated service | Verify trusted proxy hops, database permissions and per-client quotas. Run sign-in, session exchange, approval and replay checks on a dedicated production test project. |
+| P0 | Publish all three scoped packages | Publish with provenance, install from the registry in a clean app and run the quickstart. The last public lookups returned 404. |
+| P0 | Initialize mainnet after verifying issuer custody | Confirm the trust anchor independently. Check the configuration, record a successful mainnet transaction and show replay rejection before enabling public approval claims. |
+| P1 | Protect signing and upgrade authority | Adopt managed key custody, rehearse master-key rotation, publish a verifiable program build and IDL, and move upgrades to multisig. |
+| P1 | Establish operational readiness | Restore an isolated backup, reconcile revocations, measure recovery time, exercise alerts and load-test beyond the previous 50-concurrent baseline. |
+| P1 | Expand assurance | Test physical phones, laptops and hardware keys. Add standardized known-answer vectors, automate validator integration in CI and commission an independent review. The [internal review](docs/security/review-2026-12-15.md) covers an earlier revision. |
+| P2 | Expand integrations and account management | Hosted OAuth with PKCE and OIDC, custom domains, signed webhooks, organizations, roles, SSO, usage billing, Next.js helpers and React Native support |
+| Research | Evaluate stronger private verification | Benchmark in-circuit WebAuthn verification and alternative proof systems before making additional assurance claims. |
+
+Operational references include the [deployment guide](docs/deployment.md), [architecture](ARCHITECTURE.md), [threat model](THREAT_MODEL.md), [security policy](SECURITY.md) and [roadmap](ROADMAP.md).
+
+## Acceptance evidence by feature
+
+The browser baseline used a production build with CSP enabled, an isolated database and a Chromium virtual authenticator. The remaining rows identify separate tests or manual checks.
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
@@ -17,49 +89,12 @@ Legend: **Working**, verified by an automated test. **Built, untested**: the cod
 | 9 | Modified or replayed authorization rejected | Working | steps 9a, 9b; `api.test.ts` |
 | 10 | User enrolls a private credential | Working | step 10 |
 | 11 | Genuine ZK proof generated | Working (Semaphore v4 Groth16, in browser) | steps 11-12; `playground.mjs` |
-| 12 | Independent verifier validates it | Working (server verify; integrator-side offline check documented, not packaged) | steps 11-12 |
+| 12 | Independent verifier validates it | Server verification passed. Independent offline verification is documented but has no packaged helper. | steps 11-12 |
 | 13 | Revoked credential or replayed nullifier rejected | Working | steps 13a, 13b; `api.test.ts` stale_root |
 | 14 | ML-DSA signature generated and verified | Working | `token.test.ts` (OpenSSL ↔ noble), playground |
 | 15 | Tampered PQ signature rejected | Working | `token.test.ts`, playground |
 | 16 | ML-KEM encaps/decaps tests | Working (playground round trip + implicit rejection; OpenSSL timings in bench) | `playground.mjs`, `docs/benchmarks` |
 | 17 | Hybrid TLS negotiated and measured | Working | `scripts/pq-tls.mjs`: `openssl s_client` reports X25519MLKEM768 |
-| 18 | Solana verifier validates on localnet/devnet | Working on **localnet**: Tactveil-attested passkey approval verified on-chain (tx `2ReSJzDx…4DHL`, 20,639 CU), replay rejected. **Devnet blocked**: faucet rate limit | `apps/web/tests/solana.e2e.test.ts`; `anchor test` 8/8; Rust unit 3/3 |
+| 18 | Solana verifier validates on localnet/devnet | Localnet passed including replay rejection. Devnet remains unverified. | `apps/web/tests/solana.e2e.test.ts`; `anchor test` 8/8; Rust unit 3/3 |
 | 19 | Dashboard shows real project activity | Working | step 19 |
 | 20 | Docs examples work without undocumented steps | Working for the quickstart and example app (followed by the E2E script) | `acceptance.mjs` |
-
-The browser suites ran against a local production build with CSP enabled, an isolated embedded database and a virtual authenticator.
-
-## Modules
-
-| Module | Status |
-|---|---|
-| Auth: registration, discoverable sign-in, multiple passkeys, enrollment tokens (add device/recovery), sessions, revocation, ML-DSA passkey preference/requirement | Working |
-| Auth: hosted pages with OAuth 2.0 + PKCE / OIDC, custom auth domains | Not built |
-| Verify: action digest, digest-derived challenge, hybrid TVA1, offline verify, single use, policy versions | Working |
-| Device: consent-gated FingerprintJS (telemetry off), per-project HMAC, retention, risk result | Working (virtual browser only) |
-| Private: enrollment, root versions, revocation roots, scoped nullifiers, browser proving | Working |
-| Private: in-circuit WebAuthn verification (higher assurance) | Not built (evaluated in ROADMAP) |
-| Quantum: ML-DSA-65 + Ed25519 hybrid tokens, SLH-DSA manifest, rotation and revocation (admin API), downgrade rejection, inventory | Working |
-| Quantum: NIST ACVP known-answer vectors | Not built |
-| Protocol: Anchor program, TS instruction builder, attestation endpoint `/api/v1/solana/attest` | Program deployed on mainnet (`8r79…42SV`); builder and endpoint working; mainnet config account absent on 17 December |
-| Dashboard: projects, environments, keys (create/revoke), domains/RP ID, policies, users, credential revoke, export/delete user, private roots, events, Solana config, integration snippets | Working |
-| Dashboard: organizations with teams, webhooks, billing, usage graphs | Not built |
-| Website: every brief route, SEO metadata, canonical URLs, sitemap, robots, Open Graph image, JSON-LD | Working |
-| Playground: passkey, approval (+ browser re-verification), device, ZK, ML-DSA, ML-KEM | Working |
-| Playground: Solana | Explorer link shown only when a program ID is configured |
-
-## Verification on 17 December 2026
-
-- Workspace tests passed across the browser SDK (6), server SDK (15), Solana SDK (7) and web app (33). The additional full-chain test passed separately on a disposable local validator.
-- Rust unit tests passed (3), as did the Anchor suite (8). The local validator used the existing compiled program and IDL.
-- The production build, type checks, lint, 12 acceptance scenarios, six dashboard auth scenarios, playground and axe checks on ten pages passed.
-- The three packed SDKs installed into a clean temporary project. All entry points imported, including React.
-- The production dependency audit reported no known vulnerabilities. The [internal review](docs/security/review-2026-12-15.md) is separate from an external audit.
-- Public checks returned HTTP 200 for the site, capabilities and keys. A TLS 1.3 handshake with tactveil.com negotiated X25519MLKEM768.
-
-## Remaining release work
-
-1. Confirm the production trust anchor and issuer, initialize the deployed Solana verifier and record a mainnet approval and replay rejection. Localnet results do not establish mainnet operation.
-2. Publish the three SDKs with provenance and test a clean registry install. Public registry lookups returned 404.
-3. Before rolling out shared quotas, verify the proxy topology. Test recovery, monitoring, key custody and scaling under production-like traffic. See [deployment](docs/deployment.md).
-4. Complete physical-device passkey testing and independent security review.
