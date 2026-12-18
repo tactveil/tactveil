@@ -2,7 +2,15 @@
 
 **Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. Public npm distribution and production Solana approvals remain open. A GitHub push does not deploy the web service.
 
-This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks use the newer source revision.
+This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks below cover the subsequent 0.2.0 packaging update.
+
+## Package update · 0.2.0
+
+The browser, server and Solana SDKs are versioned at 0.2.0 in source. Each `pnpm pack` cleans its generated output and rebuilds JavaScript and declarations, preventing obsolete chunks from entering the archive. All three tarballs passed a clean consumer install, strict TypeScript checks and runtime imports, including React. No npm publish or release tag was created.
+
+The [dependency patch](https://github.com/tactveil/tactveil/commit/5f9c213) updates Next.js and eslint-config-next to 16.5.3, Tailwind CSS and its Turbopack integration to 4.3.5, SimpleWebAuthn server to 14.2.1, Lenis to 1.3.31 and React declarations to 19.3.4. The frozen install, production build, type checks, lint and 66 workspace tests passed. The validator-only test was skipped during this patch run. Its result below is from the preceding SDK integration run.
+
+The production dependency audit reported no known vulnerabilities. Peer warnings remain for ws, utf-8-validate and ESLint plugins. Review these alongside separate compatibility testing for major updates to Solana Web3, Motion and TypeScript.
 
 ## What the platform does
 
@@ -32,7 +40,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 | Local chain tests depended on an operator wallet | The test runner creates a disposable wallet and ledger and uses a loopback validator. |
 | Release claims and test coverage drifted | Documentation separates mainnet deployment from local validation. CI covers lint, package builds, passkeys, acceptance, playground, accessibility, Rust and secret scanning. |
 
-## SDK changes in this revision
+## SDK changes included in 0.2.0
 
 | Package and standalone commit | Fix and effect |
 |---|---|
