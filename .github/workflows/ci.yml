@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 26 }
       - run: corepack enable && pnpm install --frozen-lockfile
-      - run: pnpm -r --filter './packages/**' build
+      - run: scripts/test-packages.sh
       - run: pnpm --filter @tactveil/web lint
       - run: pnpm -r typecheck
       - run: pnpm -r test

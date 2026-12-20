@@ -4,6 +4,12 @@
 
 This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks below cover the subsequent 0.2.0 packaging update.
 
+## Maintenance update · 20 December 2026
+
+- Updated Noble Curves and Hashes to 2.5.1, Lenis to 1.3.32 and Playwright to 1.66.1. The frozen install and production audit passed.
+- Browser project settings and server issuer keys now return independent copies. Concurrent server requests share metadata fetches and retry after failures. The server retains the project credentials and verification policy supplied at construction.
+- CI now runs [the package consumer check](scripts/test-packages.sh). It builds the three tarballs, installs them outside the workspace, checks the server and Solana types together and loads all four entry points.
+
 ## Package update · 0.2.0
 
 The browser, server and Solana SDKs are versioned at 0.2.0 in source. Each `pnpm pack` cleans its generated output and rebuilds JavaScript and declarations, preventing obsolete chunks from entering the archive. All three tarballs passed a clean consumer install, strict TypeScript checks and runtime imports, including React. No npm publish or release tag was created.
@@ -56,7 +62,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 
 | Check | Outcome | Scope |
 |---|---|---|
-| Workspace tests | 66 passed | Browser 8, server 17, Solana 8, web 33. The validator-only case ran separately. |
+| Workspace tests | 70 passed | Browser 9, server 20, Solana 8, web 33. The validator-only case ran separately. |
 | Full-chain test | 1 passed | Passkey approval, wrong subject rejected before consumption, API attestation, both SDKs, validator acceptance and replay rejection |
 | Anchor tests | 8 passed | Disposable local validator using the existing compiled program and IDL |
 | Consumer install | Passed | Three tarballs, four runtime entry points, strict TypeScript 5.9.3 with NodeNext and React 19 |

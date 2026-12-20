@@ -95,6 +95,7 @@ node tests/e2e/acceptance.mjs                    # example app integration
 node tests/e2e/auth-flows.mjs                    # dashboard passkey flows
 node tests/e2e/playground.mjs
 node tests/e2e/a11y.mjs                          # axe-core, WCAG 2.2 AA
+scripts/test-packages.sh                         # pack and install all SDKs in a temporary consumer
 scripts/test-localnet.sh                         # after anchor build and program test dependency install
 node scripts/pq-tls.mjs                          # hybrid PQ TLS negotiation
 cd apps/web && node scripts/bench.mjs            # crypto baselines
