@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 26 }
       - run: corepack enable && pnpm install --frozen-lockfile
       - run: scripts/test-packages.sh
@@ -20,7 +20,7 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 26 }
       - run: corepack enable && pnpm install --frozen-lockfile
       - run: pnpm --filter @tactveil/sdk build && pnpm exec playwright install --with-deps chromium
