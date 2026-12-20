@@ -17,10 +17,10 @@ importers:
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.1
-        version: 4.14.1(playwright-core@1.66.0)
+        version: 4.14.1(playwright-core@1.66.1)
       playwright:
-        specifier: 1.66.0
-        version: 1.66.0
+        specifier: 1.66.1
+        version: 1.66.1
 
   apps/web:
     dependencies:
@@ -34,11 +34,11 @@ importers:
         specifier: 2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.1)
       '@noble/curves':
-        specifier: 2.5.0
-        version: 2.5.0
+        specifier: 2.5.1
+        version: 2.5.1
       '@noble/hashes':
-        specifier: 2.5.0
-        version: 2.5.0
+        specifier: 2.5.1
+        version: 2.5.1
       '@noble/post-quantum':
         specifier: 0.8.0
         version: 0.8.0
@@ -47,10 +47,10 @@ importers:
         version: 0.0.84(@types/react@19.3.4)(react@19.3.1)
       '@semaphore-protocol/core':
         specifier: 4.14.5
-        version: 4.14.5(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)(utf-8-validate@6.1.0)
+        version: 4.14.5(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)
       '@semaphore-protocol/proof':
         specifier: 4.14.5
-        version: 4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@semaphore-protocol/identity@4.14.5)(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)(utf-8-validate@6.1.0)
+        version: 4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0))(@semaphore-protocol/identity@4.14.5)(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)
       '@simplewebauthn/browser':
         specifier: 14.2.0
         version: 14.2.0
@@ -70,8 +70,8 @@ importers:
         specifier: 3.15.1
         version: 3.15.1
       lenis:
-        specifier: 1.3.31
-        version: 1.3.31(react@19.3.1)
+        specifier: 1.3.32
+        version: 1.3.32(react@19.3.1)
       motion:
         specifier: 14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -144,7 +144,7 @@ importers:
         version: 5.3.0
       '@semaphore-protocol/core':
         specifier: 4.14.5
-        version: 4.14.5(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)(utf-8-validate@6.1.0)
+        version: 4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@simplewebauthn/browser':
         specifier: 14.2.0
         version: 14.2.0
@@ -885,6 +885,10 @@ packages:
     resolution: {integrity: sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==}
     engines: {node: '>= 20.19.0'}
 
+  '@noble/curves@2.5.1':
+    resolution: {integrity: sha512-1FShlPp+nntgIrpGmAShGLiF/hOJGFV7oP99Wckc1VQEXnt9NURZQqXwdAe9f/1lC3tbYs30ca3tiGI/Kg0wdQ==}
+    engines: {node: '>= 20.19.0'}
+
   '@noble/hashes@1.3.2':
     resolution: {integrity: sha512-MVC8EAQp7MvEcm30KWENFjgR+Mkmf+D189XJTkFIlwohU5hcBbn1ZkKq7KVTi2Hme3PMGF390DaL52beVrIihQ==}
     engines: {node: '>= 16'}
@@ -895,6 +899,10 @@ packages:
 
   '@noble/hashes@2.5.0':
     resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@2.5.1':
+    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
     engines: {node: '>= 20.19.0'}
 
   '@noble/post-quantum@0.8.0':
@@ -2523,8 +2531,8 @@ packages:
     resolution: {integrity: sha512-MbjN408fEndfiQXbFQ1vnd+1NoLDsnQW41410oQBXiyXDMYH5z505juWa4KUE1LqxRC7DgOgZDbKLxHIwm27hA==}
     engines: {node: '>=0.10'}
 
-  lenis@1.3.31:
-    resolution: {integrity: sha512-tQ16oRM2xO2WfOVmXy/eWgPX/f44ew3qUg6TQsgegBz0KCxvTZzAQSVUFP2/M1J550JzsQ6zdHwSBJiQ8M66VQ==}
+  lenis@1.3.32:
+    resolution: {integrity: sha512-tDXuM5pj4RvZ3XIqp112ysB0k81Kzbv6I99vfk8QuDTTp2PEZ/3nZRRmYPPHCdvsTo4sgeU9O2gk2xazlTjDig==}
     peerDependencies:
       '@nuxt/kit': '>=3.0.0'
       react: '>=17.0.0'
@@ -2852,13 +2860,13 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  playwright-core@1.66.0:
-    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.66.0:
-    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3484,10 +3492,10 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
-  '@axe-core/playwright@4.14.1(playwright-core@1.66.0)':
+  '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
     dependencies:
       axe-core: 4.14.1
-      playwright-core: 1.66.0
+      playwright-core: 1.66.1
 
   '@babel/code-frame@7.29.20':
     dependencies:
@@ -4032,11 +4040,17 @@ snapshots:
     dependencies:
       '@noble/hashes': 2.5.0
 
+  '@noble/curves@2.5.1':
+    dependencies:
+      '@noble/hashes': 2.5.1
+
   '@noble/hashes@1.3.2': {}
 
   '@noble/hashes@1.8.0': {}
 
   '@noble/hashes@2.5.0': {}
+
+  '@noble/hashes@2.5.1': {}
 
   '@noble/post-quantum@0.8.0':
     dependencies:
@@ -4238,11 +4252,23 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@semaphore-protocol/core@4.14.5(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)(utf-8-validate@6.1.0)':
+  '@semaphore-protocol/core@4.14.5(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)':
     dependencies:
       '@semaphore-protocol/group': 4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@semaphore-protocol/identity': 4.14.5
-      '@semaphore-protocol/proof': 4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@semaphore-protocol/identity@4.14.5)(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)(utf-8-validate@6.1.0)
+      '@semaphore-protocol/proof': 4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0))(@semaphore-protocol/identity@4.14.5)(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)
+    transitivePeerDependencies:
+      - '@types/snarkjs'
+      - bufferutil
+      - commander
+      - react-native-b4a
+      - utf-8-validate
+
+  '@semaphore-protocol/core@4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0)':
+    dependencies:
+      '@semaphore-protocol/group': 4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      '@semaphore-protocol/identity': 4.14.5
+      '@semaphore-protocol/proof': 4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@semaphore-protocol/identity@4.14.5)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - '@types/snarkjs'
       - bufferutil
@@ -4266,7 +4292,23 @@ snapshots:
       '@zk-kit/utils': 1.3.0
       poseidon-lite: 0.3.0
 
-  '@semaphore-protocol/proof@4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@semaphore-protocol/identity@4.14.5)(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)(utf-8-validate@6.1.0)':
+  '@semaphore-protocol/proof@4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@semaphore-protocol/identity@4.14.5)(bufferutil@4.2.0)(utf-8-validate@6.1.0)':
+    dependencies:
+      '@semaphore-protocol/group': 4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      '@semaphore-protocol/identity': 4.14.5
+      '@semaphore-protocol/utils': 4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      '@zk-kit/artifacts': 2.0.1(@types/snarkjs@0.7.9)(commander@12.1.0)
+      '@zk-kit/utils': 1.3.0
+      ethers: 6.13.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      snarkjs: 0.7.5
+    transitivePeerDependencies:
+      - '@types/snarkjs'
+      - bufferutil
+      - commander
+      - react-native-b4a
+      - utf-8-validate
+
+  '@semaphore-protocol/proof@4.14.5(@semaphore-protocol/group@4.14.5(bufferutil@4.2.0))(@semaphore-protocol/identity@4.14.5)(@types/snarkjs@0.7.9)(bufferutil@4.2.0)(commander@12.1.0)':
     dependencies:
       '@semaphore-protocol/group': 4.14.5(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@semaphore-protocol/identity': 4.14.5
@@ -5939,7 +5981,7 @@ snapshots:
     dependencies:
       language-subtag-registry: 0.3.23
 
-  lenis@1.3.31(react@19.3.1):
+  lenis@1.3.32(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 
@@ -6226,11 +6268,11 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.66.0: {}
+  playwright-core@1.66.1: {}
 
-  playwright@1.66.0:
+  playwright@1.66.1:
     dependencies:
-      playwright-core: 1.66.0
+      playwright-core: 1.66.1
 
   poseidon-lite@0.3.0: {}
 
