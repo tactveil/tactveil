@@ -4,6 +4,12 @@
 
 This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks below cover the subsequent 0.2.0 packaging update.
 
+## Maintenance update · 22 December 2026
+
+The browser and server SDKs distinguish timeouts, network failures and malformed success responses. When JSON is unavailable, they retain the HTTP status and use the request ID header if accessible. A timeout leaves the outcome of a one-time operation uncertain, so neither client resends it automatically.
+
+Six regression cases cover malformed success responses, non-JSON service errors and timeouts while reading the response body. Workspace type checks and the isolated package consumer test passed. The production dependency audit reported no known vulnerabilities. The validator-only case was skipped in this run.
+
 ## Maintenance update · 20 December 2026
 
 - Updated Noble Curves and Hashes to 2.5.1, Lenis to 1.3.32 and Playwright to 1.66.1. The frozen install and production audit passed.
@@ -62,7 +68,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 
 | Check | Outcome | Scope |
 |---|---|---|
-| Workspace tests | 70 passed | Browser 9, server 20, Solana 8, web 33. The validator-only case ran separately. |
+| Workspace tests | 76 passed | Browser 12, server 23, Solana 8, web 33. The validator-only result below is from the earlier integration run. |
 | Full-chain test | 1 passed | Passkey approval, wrong subject rejected before consumption, API attestation, both SDKs, validator acceptance and replay rejection |
 | Anchor tests | 8 passed | Disposable local validator using the existing compiled program and IDL |
 | Consumer install | Passed | Three tarballs, four runtime entry points, strict TypeScript 5.9.3 with NodeNext and React 19 |
