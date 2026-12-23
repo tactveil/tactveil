@@ -4,6 +4,12 @@
 
 This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks below cover the subsequent 0.2.0 packaging update.
 
+## Maintenance update · 23 December 2026
+
+Updated PGlite to 0.6.4, Noble Curves to 2.5.2, Noble Post-Quantum to 0.8.1 and Sugar High to 2.8.1. The frozen install and production dependency audit passed.
+
+Both HTTP SDKs keep the request ID when a timeout or network interruption occurs after headers arrive. The API exposes the ID to browser clients only after checking the project origin. Regression tests confirm that rejected origins receive no CORS permission and interrupted requests are sent only once. Type checks, lint and the clean package install passed. The validator-only test was skipped.
+
 ## Maintenance update · 22 December 2026
 
 The browser and server SDKs distinguish timeouts, network failures and malformed success responses. When JSON is unavailable, they retain the HTTP status and use the request ID header if accessible. A timeout leaves the outcome of a one-time operation uncertain, so neither client resends it automatically.
@@ -68,7 +74,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 
 | Check | Outcome | Scope |
 |---|---|---|
-| Workspace tests | 76 passed | Browser 12, server 23, Solana 8, web 33. The validator-only result below is from the earlier integration run. |
+| Workspace tests | 79 passed | Browser 13, server 24, Solana 8, web 34. The validator-only result below is from the earlier integration run. |
 | Full-chain test | 1 passed | Passkey approval, wrong subject rejected before consumption, API attestation, both SDKs, validator acceptance and replay rejection |
 | Anchor tests | 8 passed | Disposable local validator using the existing compiled program and IDL |
 | Consumer install | Passed | Three tarballs, four runtime entry points, strict TypeScript 5.9.3 with NodeNext and React 19 |
