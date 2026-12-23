@@ -2,7 +2,7 @@
 
 <h1 align="center">Tactveil</h1>
 
-<p align="center"><strong>Biometric security that never sees a biometric.</strong><br>
+<p align="center"><strong>Passkeys and single-use approvals for web applications.</strong><br>
 Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post-quantum signatures, through one browser SDK and one server SDK.</p>
 
 <p align="center">
@@ -13,12 +13,26 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 
 <p align="center"><a href="https://tactveil.com">Website</a> · <a href="https://tactveil.com/playground">Playground</a> · <a href="https://tactveil.com/verify">Verify it yourself</a> · <a href="https://tactveil.com/docs">Docs</a></p>
 
-## Check it without trusting us
+## How verification works
 
 - **Live signing keys.** `curl https://tactveil.com/api/v1/keys` returns the issuer keys and a manifest signed with SLH-DSA (FIPS 205). [/verify](https://tactveil.com/verify) checks that signature in your browser with an independent implementation, and gives an OpenSSL script for your own machine.
-- **Every authorization is signed twice**, with Ed25519 and ML-DSA-65 (FIPS 204); verifiers require both. See [docs/protocol/authorization-token.md](docs/protocol/authorization-token.md).
-- **On-chain verifier on Solana mainnet:** [`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV). Production issuer initialization is pending. Approval and replay rejection have been verified on localnet. Source in [programs/tactveil-authorization](programs/tactveil-authorization).
-- **No biometric data, ever.** Face and fingerprint checks happen on the user's device; Tactveil stores public keys and signatures.
+- **Action approvals** carry Ed25519 and ML-DSA-65 signatures. The default verification policy requires both. See [docs/protocol/authorization-token.md](docs/protocol/authorization-token.md).
+- **On-chain verifier on Solana mainnet:** [`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV). The [integration test](apps/web/tests/solana.e2e.test.ts) covers approval and replay rejection on a local validator. See [deployment status](BUILD_STATUS.md) for issuer configuration. Source in [programs/tactveil-authorization](programs/tactveil-authorization).
+- **Device verification.** The authenticator checks the user locally. Tactveil receives a signed WebAuthn response without biometric samples.
+
+## Install the SDKs
+
+For npm releases, choose the packages for your application. Keep the server SDK and secret key on your backend.
+
+```bash
+npm install @tactveil/sdk
+npm install @tactveil/server
+npm install @tactveil/solana @solana/web3.js@1
+```
+
+[Publisher on npm](https://www.npmjs.com/~tactveil) · [Browser and React](packages/sdk/README.md) · [Node.js](packages/server/README.md) · [Solana](packages/solana/README.md)
+
+For a source checkout, follow the [local quickstart](#quickstart-local). The [package consumer test](scripts/test-packages.sh) builds and installs all three archives without requiring a registry release.
 
 ## Repositories
 
@@ -51,7 +65,7 @@ The component repositories are published from their folders here with full histo
 Requirements: Node.js 24.7 or later (26 recommended), pnpm 11, and Chrome, Safari, Edge or Firefox.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm --filter @tactveil/sdk build
 pnpm dev                     # http://localhost:3000. Embedded Postgres; no setup.
 ```
@@ -65,21 +79,28 @@ Several local projects share the `localhost` relying-party ID, so your passkey m
 
 ## Integration in brief
 
-```ts
-// browser
-import { Tactveil } from "@tactveil/sdk";
-const auth = new Tactveil("pk_test_…", { apiUrl: "https://your-tactveil" });
-const { code } = await auth.signIn();
-const { authorization } = await auth.authorize({ action: "withdraw", payload });
+The [example app](examples/vanilla-js) connects the browser and backend. Start a passkey prompt from a user action. Use `signUp()` for a new account and `signIn()` for a returning user.
 
-// server
-import { TactveilServer } from "@tactveil/server";
-const tv = new TactveilServer({ secretKey: process.env.TACTVEIL_SECRET_KEY, baseUrl: "https://your-tactveil" });
-const { subject, session } = await tv.exchangeCode(code);
-await tv.verifyAuthorization(authorization, { action: "withdraw", payload }); // hybrid-verified, single use
+```ts
+import { Tactveil } from "@tactveil/sdk";
+
+const auth = new Tactveil(publishableKey);
+const { code } = await auth.signIn();
+// Send the one-time code to your backend to create a session.
 ```
 
-Full docs: `/docs` on a running instance. API spec: `/api/openapi`.
+On the backend, exchange the code and associate the returned subject with your application session.
+
+```ts
+import { TactveilServer } from "@tactveil/server";
+
+const server = new TactveilServer({ secretKey: process.env.TACTVEIL_SECRET_KEY! });
+const { subject, session } = await server.exchangeCode(code);
+```
+
+For an approval, ask the browser to call `auth.authorize({ action, payload })`. On the backend, reconstruct the expected action and payload from your application records. Call `server.verifyAuthorization(authorization, { subject, action, payload })` with the signed-in subject before executing the action once.
+
+[Integration guide](https://tactveil.com/docs) · [OpenAPI specification](https://tactveil.com/api/openapi) · [Signing keys](https://tactveil.com/api/v1/keys)
 
 ## Tests
 
@@ -101,12 +122,12 @@ node scripts/pq-tls.mjs                          # hybrid PQ TLS negotiation
 cd apps/web && node scripts/bench.mjs            # crypto baselines
 ```
 
-## Production
+## Deployment
 
 See the [deployment guide](docs/deployment.md) for database, proxy, TLS and recovery checks.
 
 ```bash
-export TACTVEIL_MASTER_KEY=$(openssl rand -base64 32)
+export TACTVEIL_MASTER_KEY="${TACTVEIL_MASTER_KEY:?Load the deployment key from your secret manager}"
 docker compose -f infrastructure/docker/compose.yml up --build
 ```
 

@@ -2,25 +2,17 @@
 
 TypeScript client for the Tactveil on-chain verifier: the 193-byte authorization message layout, PDAs and instruction builder.
 
-[![CI](https://github.com/tactveil/tactveil-solana/actions/workflows/ci.yml/badge.svg)](https://github.com/tactveil/tactveil-solana/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-a7b2ff)](LICENSE)
-
-Part of [Tactveil](https://tactveil.com). Developed in the [tactveil/tactveil](https://github.com/tactveil/tactveil) monorepo (`packages/solana`); this repository carries that folder's history.
+[Documentation](https://tactveil.com/docs) · [Source](https://github.com/tactveil/tactveil-solana) · [CI](https://github.com/tactveil/tactveil-solana/actions/workflows/ci.yml) · [npm publisher](https://www.npmjs.com/~tactveil)
 
 ## Install
 
-Until the npm release, use Node.js 26 and pnpm 11 to build a JavaScript package with declarations from the monorepo.
-
 ```bash
-git clone https://github.com/tactveil/tactveil.git
-cd tactveil
-pnpm install --frozen-lockfile
-cd packages/solana
-pnpm pack
+npm install @tactveil/solana @solana/web3.js@1
 ```
 
-In your application, run `npm install /path/to/tactveil-solana-0.2.0.tgz`. Packing rebuilds the generated `dist` directory from source. The tarball exports JavaScript and TypeScript declarations.
-
 ## Usage
+
+Use the [server SDK](https://github.com/tactveil/tactveil-server) to obtain an attestation. This example targets a local validator and uses the Web3.js 1.x transaction API.
 
 ```ts
 import { buildAttestationInstructions, CLUSTER_TAG } from "@tactveil/solana";
@@ -36,22 +28,25 @@ const tx = new Transaction().add(ed25519Ix, verifyIx, yourInstruction);
 
 The helper checks the program, cluster and serialized message, then decodes the hex key and signature. The validator verifies the signature. Keep the instruction pair adjacent and use the intended cluster. For raw bytes, use `buildVerifyInstructions`.
 
-The verifier program is deployed on Solana mainnet with issuer initialization pending: [`8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV). Its source is [tactveil/tactveil-program](https://github.com/tactveil/tactveil-program).
+[Solana protocol](https://tactveil.com/protocol) · [Anchor program](https://github.com/tactveil/tactveil-program) · [Deployment status](https://github.com/tactveil/tactveil/blob/main/BUILD_STATUS.md)
 
-Docs: [tactveil.com/docs](https://tactveil.com/docs). Verify our live signing keys: [tactveil.com/verify](https://tactveil.com/verify).
+[Try the playground](https://tactveil.com/playground) · [Verify signing keys](https://tactveil.com/verify) · [API reference](https://tactveil.com/api/openapi)
 
 ## Development
+
+From a checkout of this package, use Node.js 26 and run the following commands.
 
 ```bash
 npm install
 npm run typecheck
 npm test
+npm run build
 ```
 
 ## Security
 
-Report vulnerabilities privately: [Security → Report a vulnerability](https://github.com/tactveil/tactveil/security/advisories/new).
+Use the [private reporting instructions](https://github.com/tactveil/tactveil/blob/main/SECURITY.md).
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](https://github.com/tactveil/tactveil-solana/blob/main/LICENSE)
