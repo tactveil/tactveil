@@ -44,6 +44,7 @@ export async function projectFromPublishable(req: Request, pk: string, cors: Hea
     throw forbidden("origin_not_allowed", `origin ${origin ?? "(none)"} is not an authorized domain for this project`);
   }
   cors.set("access-control-allow-origin", origin);
+  cors.set("access-control-expose-headers", "x-request-id");
   cors.set("vary", "origin");
   return project;
 }

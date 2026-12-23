@@ -10,7 +10,7 @@ export const ORIGIN = "https://app.test";
 export const RP = "app.test";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- response shapes vary per endpoint under test
-export interface Resp { status: number; data: any; error?: { code: string; message: string } }
+export interface Resp { headers: Headers; requestId: string; status: number; data: any; error?: { code: string; message: string } }
 
 export async function call(method: "GET" | "POST", path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Resp> {
   const req = new Request(`http://localhost/api/v1/${path}`, {
@@ -21,7 +21,7 @@ export async function call(method: "GET" | "POST", path: string, body?: unknown,
   const handler = method === "GET" ? GET : POST;
   const res = await handler(req as never, { params: Promise.resolve({ path: path.split("/") }) });
   const json = await res.json();
-  return { status: res.status, data: json.data, error: json.error };
+  return { headers: res.headers, requestId: json.requestId, status: res.status, data: json.data, error: json.error };
 }
 
 export interface Tenant { id: string; pk: string; sk: string }

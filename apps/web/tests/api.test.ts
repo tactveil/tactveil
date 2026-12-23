@@ -27,10 +27,20 @@ describe("passkey authentication", () => {
     expect((await server(A, "sessions/verify", { token: s.data.session.token })).data.subject).toBe(subject);
   });
 
+  it("exposes the response request ID to an approved browser origin", async () => {
+    const r = await client(A, "config", {});
+    expect(r.status).toBe(200);
+    expect(r.headers.get("access-control-allow-origin")).toBe(ORIGIN);
+    expect(r.headers.get("access-control-expose-headers")).toBe("x-request-id");
+    expect(r.headers.get("x-request-id")).toBe(r.requestId);
+  });
+
   it("rejects requests from an unauthorized origin", async () => {
     const r = await client(A, "authentication/options", {}, "https://evil.test");
     expect(r.status).toBe(403);
     expect(r.error?.code).toBe("origin_not_allowed");
+    expect(r.headers.has("access-control-allow-origin")).toBe(false);
+    expect(r.headers.has("access-control-expose-headers")).toBe(false);
   });
 
   it("rejects a registration whose clientData origin is wrong", async () => {
