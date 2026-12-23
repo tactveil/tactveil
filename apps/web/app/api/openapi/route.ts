@@ -4,6 +4,16 @@ import { SUMMARIES } from "@/lib/api-docs";
 /** OpenAPI 3.1 document generated from the live endpoint table. */
 export function GET() {
   const paths: Record<string, Record<string, unknown>> = {};
+  paths["/api/v1/health"] = {
+    get: {
+      summary: "Check database and issuer key readiness",
+      security: [],
+      responses: {
+        "200": { description: "Database reachable and matching active issuer keys available" },
+        "503": { description: "Service unavailable" },
+      },
+    },
+  };
   for (const [key, ep] of Object.entries(endpoints)) {
     const [method, path] = key.split(" ");
     const doc = SUMMARIES[key];

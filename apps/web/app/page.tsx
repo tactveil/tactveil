@@ -69,7 +69,7 @@ const MODULES: Omit<ModuleEntry, "codeHtml">[] = [
     name: "Protocol",
     href: "/protocol",
     line: "Verify approvals on Solana",
-    detail: "An Anchor program checks the Tactveil attestation and burns its nullifier in the same transaction as the protected action, so an approval cannot be replayed on-chain.",
+    detail: "The Solana program checks an Ed25519 attestation and blocks replay. ML-DSA-65 verification runs on your server. Mainnet issuer setup is pending.",
     crypto: "Native Ed25519 program with instruction introspection and nullifier accounts, tested end to end on a Solana validator.",
   },
 ];
@@ -162,7 +162,7 @@ export default async function Home() {
               Biometric security that never sees a biometric.
             </h1>
             <p data-intro className="lede mt-6 max-w-[34rem]">
-              Passkey sign-in, per-action approvals, anonymous membership proofs and post-quantum signatures. Your users touch. You get cryptographic proof. Nobody gets their data.
+              Use passkeys to sign in and approve a specific action once. Your server checks Ed25519 and ML-DSA-65 signatures by default. Biometric data stays on the device.
             </p>
             <div data-intro className="mt-8 flex flex-wrap gap-3">
               <Link href="/signup" className="btn btn-primary">

@@ -13,6 +13,12 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 
 <p align="center"><a href="https://tactveil.com">Website</a> · <a href="https://tactveil.com/playground">Playground</a> · <a href="https://tactveil.com/verify">Verify it yourself</a> · <a href="https://tactveil.com/docs">Docs</a></p>
 
+## Check the live service
+
+Both SDK clients default to `https://tactveil.com`. [API health](https://tactveil.com/api/v1/health) checks database connectivity and the active issuer key pair. [OpenAPI](https://tactveil.com/api/openapi) documents the integration endpoints.
+
+Install the [browser SDK](https://www.npmjs.com/package/@tactveil/sdk), [server SDK](https://www.npmjs.com/package/@tactveil/server) or [Solana SDK](https://www.npmjs.com/package/@tactveil/solana) from npm. The server checks both signatures by default. The Solana program checks Ed25519 only. Mainnet issuer initialization is pending.
+
 ## How verification works
 
 - **Live signing keys.** `curl https://tactveil.com/api/v1/keys` returns the issuer keys and a manifest signed with SLH-DSA (FIPS 205). [/verify](https://tactveil.com/verify) checks that signature in your browser with an independent implementation, and gives an OpenSSL script for your own machine.
