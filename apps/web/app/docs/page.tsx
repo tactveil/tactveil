@@ -188,7 +188,7 @@ docker compose -f infrastructure/docker/compose.yml up --build`} />
         </ul>
 
         <h2 id="roadmap">On the roadmap</h2>
-        <p>Next up: hosted sign-in pages with OAuth 2.0 and PKCE, webhooks, organizations with multiple team members, usage-based billing, and mainnet issuer configuration.</p>
+        <p>Planned features include hosted sign-in with OAuth 2.0 and PKCE, webhooks, multi-member organizations and usage-based billing.</p>
       </article>
     </div>
     </div>
