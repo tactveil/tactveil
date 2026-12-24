@@ -3,7 +3,7 @@
 **Status:** built with Anchor 1.2.2 (anchor-lang 1.2.2) and Solana CLI 4.x. 3 Rust unit tests and
 8 localnet integration tests pass, plus a full-chain test (`apps/web/tests/solana.e2e.test.ts`) in which
 Tactveil's real issuer key attests a passkey approval that this program verifies (20,639 compute units).
-Deployed to Solana mainnet on 16 December 2026: program `8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV` (slot 482137518, upgrade authority `8dvTxJmHtEkBR5TXgkZtqzKu6gXirBCo7bT9bFaNFSL`). [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. Mainnet approval and replay verification remain pending.
+Deployed to Solana mainnet on 16 December 2026: program `8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV` (slot 482137518, upgrade authority `8dvTxJmHtEkBR5TXgkZtqzKu6gXirBCo7bT9bFaNFSL`). [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. The [passkey approval](https://explorer.solana.com/tx/tgd3KXVy9Dw5TVxEYyUruTfD1nqKoJFEE4UM5b9sEufiBXL2Lroq9nhhaaLg4AbtptX6EZQkxzJtbDHUVo5hvSp) finalized at slot 485371551. A mainnet simulation at slot 485371674 rejected the same approval before expiry because the [nullifier](https://explorer.solana.com/address/4zxLs3tRjANUHmkDFxPezcEYmwQWpZm5fmiZANAFhNCL) already existed.
 
 Program id (keypair in `target/deploy/`, not committed): `8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV`.
 

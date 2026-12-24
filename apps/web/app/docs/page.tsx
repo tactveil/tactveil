@@ -144,7 +144,7 @@ await tv.verifyPrivateProof(p, { scope: "proposal-42" });  // scope comes from Y
         <p>Authorizations are signed with Ed25519 and ML-DSA-65, and <code>@tactveil/server</code> requires both by default. To change that, pass <code>requiredAlgs</code>; a token that omits a required algorithm fails with <code>downgrade</code>. Verify the key manifest against the SLH-DSA anchor from <code>/api/v1/keys</code> if you want to pin trust. Project policy can prefer or require ML-DSA passkeys; the credential algorithm is in every session and authorization. The algorithm inventory is in CRYPTOGRAPHY.md.</p>
 
         <h2 id="solana">Solana</h2>
-        <p>See <Link href="/protocol">Protocol</Link>. The mainnet program is deployed. The issuer is initialized. Approval and replay checks are pending.</p>
+        <p>See <Link href="/protocol">Protocol</Link>. The mainnet program is deployed. The issuer is initialized. A mainnet approval finalized and a replay was rejected in simulation.</p>
 
         <h2 id="api">REST API reference</h2>
         <p><Link href="/api" prefetch={false}>API index</Link> · <Link href="/api/health" prefetch={false}>Health</Link></p>

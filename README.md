@@ -19,7 +19,7 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 
 Both SDK clients default to `https://tactveil.com`. [API health](https://tactveil.com/api/v1/health) checks database connectivity and the active issuer key pair. [OpenAPI](https://tactveil.com/api/openapi) documents the integration endpoints.
 
-Install the [browser SDK](https://www.npmjs.com/package/@tactveil/sdk), [server SDK](https://www.npmjs.com/package/@tactveil/server) or [Solana SDK](https://www.npmjs.com/package/@tactveil/solana) from npm. The server checks both signatures by default. The Solana program checks Ed25519 only. [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. Mainnet approval and replay verification remain pending.
+Install the [browser SDK](https://www.npmjs.com/package/@tactveil/sdk), [server SDK](https://www.npmjs.com/package/@tactveil/server) or [Solana SDK](https://www.npmjs.com/package/@tactveil/solana) from npm. The server checks both signatures by default. The Solana program checks Ed25519 only. [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. The [passkey approval](https://explorer.solana.com/tx/tgd3KXVy9Dw5TVxEYyUruTfD1nqKoJFEE4UM5b9sEufiBXL2Lroq9nhhaaLg4AbtptX6EZQkxzJtbDHUVo5hvSp) finalized at slot 485371551. A mainnet simulation at slot 485371674 rejected the same approval before expiry because the [nullifier](https://explorer.solana.com/address/4zxLs3tRjANUHmkDFxPezcEYmwQWpZm5fmiZANAFhNCL) already existed.
 
 ## How verification works
 

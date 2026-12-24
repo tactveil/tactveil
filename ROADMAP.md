@@ -2,7 +2,7 @@
 
 Ordered by what unblocks shipping, then by security value.
 
-1. **Solana**: verify an approval and replay rejection, wire the playground, publish a verifiable build, move the upgrade authority to a multisig.
+1. **Solana**: wire the playground, publish a verifiable build, move the upgrade authority to a multisig.
 2. **Hosted sign-in**: OAuth 2.0 authorization code + PKCE and OIDC ID tokens; customer-owned auth domains; exact redirect URI allowlists.
 3. **Webhooks**: HMAC-signed with timestamp and replay window; SSRF-safe delivery (https only, DNS resolved and checked against private ranges, no redirects).
 4. **Organizations and teams**: members, roles, dashboard SSO.

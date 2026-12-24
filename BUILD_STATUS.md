@@ -1,6 +1,6 @@
 # Tactveil project and SDK release report
 
-**Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. All three SDKs are [published on npm](https://www.npmjs.com/~tactveil) at 0.2.0. [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. Mainnet approval and replay verification remain pending. A GitHub push does not deploy the web service.
+**Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. All three SDKs are [published on npm](https://www.npmjs.com/~tactveil) at 0.2.0. [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. The [passkey approval](https://explorer.solana.com/tx/tgd3KXVy9Dw5TVxEYyUruTfD1nqKoJFEE4UM5b9sEufiBXL2Lroq9nhhaaLg4AbtptX6EZQkxzJtbDHUVo5hvSp) finalized at slot 485371551. A mainnet simulation at slot 485371674 rejected the same approval before expiry because the [nullifier](https://explorer.solana.com/address/4zxLs3tRjANUHmkDFxPezcEYmwQWpZm5fmiZANAFhNCL) already existed. A GitHub push does not deploy the web service.
 
 This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks below cover the subsequent 0.2.0 packaging update.
 
@@ -41,7 +41,7 @@ A developer creates a project, registers trusted origins and receives separate b
 | Device recognition | Consent-gated FingerprintJS, project-specific HMAC and retention controls | Device recognition supplies a risk signal. It cannot establish identity. |
 | Private authorization | Semaphore v4 group membership, Groth16 proofs, revocation roots and scoped nullifiers | Membership does not prove a fresh passkey ceremony. |
 | Signing and key distribution | Ed25519 plus ML-DSA-65 approvals, SLH-DSA key manifests, issuer rotation and revocation | P-256, Ed25519, Groth16 and Solana signatures provide classical guarantees. ML-KEM is demonstrated separately. |
-| Solana | Ed25519 precompile, Anchor verifier, authority and recipient binding, nullifier accounts | Mainnet issuer initialized. Approval verification pending. |
+| Solana | Ed25519 precompile, Anchor verifier, authority and recipient binding, nullifier accounts | Mainnet approval finalized. Replay rejected in simulation. |
 | Developer experience | Dashboard, playground, public verification, API docs, OpenAPI, vanilla JavaScript example | The dashboard supports individual developers. Team roles and billing remain planned. |
 
 ## Architecture and recent fixes
@@ -81,7 +81,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 | Type checks and lint | Passed | Workspace TypeScript and web ESLint |
 | Previous [CI baseline](https://github.com/tactveil/tactveil/actions/runs/50105923901) | Passed | Production build, 12 acceptance checks, six dashboard scenarios, playground, ten accessibility pages, Rust tests, dependency audit and secret scanning |
 | Public service checks on 17 December | Passed | Homepage, capabilities and signing keys returned HTTP 200. A TLS 1.3 handshake negotiated X25519MLKEM768. |
-| Mainnet initialization | Passed | [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. Mainnet approval and replay verification remain pending. |
+| Mainnet initialization | Passed | [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. The [passkey approval](https://explorer.solana.com/tx/tgd3KXVy9Dw5TVxEYyUruTfD1nqKoJFEE4UM5b9sEufiBXL2Lroq9nhhaaLg4AbtptX6EZQkxzJtbDHUVo5hvSp) finalized at slot 485371551. A mainnet simulation at slot 485371674 rejected the same approval before expiry because the [nullifier](https://explorer.solana.com/address/4zxLs3tRjANUHmkDFxPezcEYmwQWpZm5fmiZANAFhNCL) already existed. |
 
 ## Remaining work in priority order
 
