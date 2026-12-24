@@ -1,3 +1,5 @@
+<p><img src="https://raw.githubusercontent.com/tactveil/tactveil/main/docs/brand/avatar-400.png" width="72" height="72" alt="Tactveil"></p>
+
 # @tactveil/sdk
 
 Browser SDK for Tactveil: passkey sign-up and sign-in, per-action approvals, private (zero-knowledge) authorization and consent-gated device risk.

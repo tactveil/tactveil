@@ -1,3 +1,5 @@
+<p><img src="https://raw.githubusercontent.com/tactveil/tactveil/main/docs/brand/avatar-400.png" width="72" height="72" alt="Tactveil"></p>
+
 # @tactveil/solana
 
 TypeScript client for the Tactveil on-chain verifier: the 193-byte authorization message layout, PDAs and instruction builder.

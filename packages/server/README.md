@@ -1,3 +1,5 @@
+<p><img src="https://raw.githubusercontent.com/tactveil/tactveil/main/docs/brand/avatar-400.png" width="72" height="72" alt="Tactveil"></p>
+
 # @tactveil/server
 
 Server SDK for Tactveil and the TVA1 authorization-token verifier: hybrid Ed25519 + ML-DSA-65 signatures, both required, with downgrade rejection.
