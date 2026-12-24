@@ -28,13 +28,27 @@ export function RidgeMark({ digest, size = 200, rings, strokeWidth = 1.4, classN
   );
 }
 
-/** Fixed digest for the logo: SHA-256("tactveil"). */
-export const BRAND_DIGEST = "a2c1f8a1ac949a2d56fe4d9354fd229d074f3e38034a40f7e615031a908c453b";
+/**
+ * Brand mark on a 64-unit grid: a fingertip split down the middle. Ridges on the left, a solid
+ * seal on the right. Source of truth for public/brand/tactveil-mark.svg and app/icon.svg.
+ */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden className={className}>
+      <g stroke="currentColor" strokeWidth={4}>
+        <path d="M32 8a18 18 0 0 0-18 18v12a18 18 0 0 0 18 18" />
+        <path d="M32 15a11 11 0 0 0-11 11v12a11 11 0 0 0 11 11" />
+        <path d="M32 22a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4" />
+      </g>
+      <path fill="currentColor" d="M35 6.23A20 20 0 0 1 52 26v12a20 20 0 0 1-17 19.77z" />
+    </svg>
+  );
+}
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <RidgeMark digest={BRAND_DIGEST} size={100} rings={6} strokeWidth={5} className="h-6 w-6 text-lavender" />
+    <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>
+      <BrandMark className="h-7 w-7 text-lavender" />
       <span className="text-[1.05rem] font-semibold tracking-[-0.01em] text-ink">Tactveil</span>
     </span>
   );
