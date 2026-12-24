@@ -19,7 +19,7 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 
 Both SDK clients default to `https://tactveil.com`. [API health](https://tactveil.com/api/v1/health) checks database connectivity and the active issuer key pair. [OpenAPI](https://tactveil.com/api/openapi) documents the integration endpoints.
 
-Install the [browser SDK](https://www.npmjs.com/package/@tactveil/sdk), [server SDK](https://www.npmjs.com/package/@tactveil/server) or [Solana SDK](https://www.npmjs.com/package/@tactveil/solana) from npm. The server checks both signatures by default. The Solana program checks Ed25519 only. Mainnet issuer initialization is pending.
+Install the [browser SDK](https://www.npmjs.com/package/@tactveil/sdk), [server SDK](https://www.npmjs.com/package/@tactveil/server) or [Solana SDK](https://www.npmjs.com/package/@tactveil/solana) from npm. The server checks both signatures by default. The Solana program checks Ed25519 only. [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. Mainnet approval and replay verification remain pending.
 
 ## How verification works
 

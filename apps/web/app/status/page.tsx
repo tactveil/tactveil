@@ -38,7 +38,7 @@ export default async function Status() {
           )}
         </tbody>
       </table>
-      <p>Solana mainnet issuer initialization is pending. The database and signing checks above cover the web API. <a href="https://explorer.solana.com/address/E7ztqP2Hy3BwKsaDc8jRRBFh8GmDhsdoAa53CgaCQXmH">Check the issuer account</a>.</p>
+      <p>The Solana mainnet issuer is initialized. The database and signing checks above cover the web API. <a href="https://explorer.solana.com/address/E7ztqP2Hy3BwKsaDc8jRRBFh8GmDhsdoAa53CgaCQXmH">Check the issuer account</a>.</p>
     </Page>
   );
 }

@@ -18,7 +18,7 @@ const STEPS = [
   },
   {
     title: "Spend.",
-    body: "Consume each approval once on your server. The Solana verifier checks Ed25519 and rejects replays in local validator tests. Mainnet issuer setup is pending.",
+    body: "Consume each approval once on your server. On Solana, the verifier checks Ed25519 and records the approval nonce so it cannot be used again.",
   },
 ];
 

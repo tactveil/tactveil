@@ -245,7 +245,7 @@ export function SolanaDemo({ programId, cluster }: { programId: string | null; c
       <div className="space-y-3 text-sm text-silver">
         <p>This playground has no Solana verifier configured.</p>
         <p>
-          The Anchor program source (authorization registry, Ed25519 instruction introspection, nullifier accounts) is in <code className="font-mono text-xs">programs/tactveil-authorization</code>. The end-to-end approval and replay tests ran on a local validator. Mainnet issuer configuration is pending.
+          The Anchor program source (authorization registry, Ed25519 instruction introspection, nullifier accounts) is in <code className="font-mono text-xs">programs/tactveil-authorization</code>. The end-to-end approval and replay tests ran on a local validator. See the protocol page for the mainnet issuer initialization.
         </p>
       </div>
     );

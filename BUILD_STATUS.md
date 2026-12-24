@@ -1,6 +1,6 @@
 # Tactveil project and SDK release report
 
-**Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. All three SDKs are [published on npm](https://www.npmjs.com/~tactveil) at 0.2.0. Mainnet issuer initialization remains open. A GitHub push does not deploy the web service.
+**Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. All three SDKs are [published on npm](https://www.npmjs.com/~tactveil) at 0.2.0. [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. Mainnet approval and replay verification remain pending. A GitHub push does not deploy the web service.
 
 This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks below cover the subsequent 0.2.0 packaging update.
 
@@ -41,7 +41,7 @@ A developer creates a project, registers trusted origins and receives separate b
 | Device recognition | Consent-gated FingerprintJS, project-specific HMAC and retention controls | Device recognition supplies a risk signal. It cannot establish identity. |
 | Private authorization | Semaphore v4 group membership, Groth16 proofs, revocation roots and scoped nullifiers | Membership does not prove a fresh passkey ceremony. |
 | Signing and key distribution | Ed25519 plus ML-DSA-65 approvals, SLH-DSA key manifests, issuer rotation and revocation | P-256, Ed25519, Groth16 and Solana signatures provide classical guarantees. ML-KEM is demonstrated separately. |
-| Solana | Ed25519 precompile, Anchor verifier, authority and recipient binding, nullifier accounts | The local flow passed. Mainnet initialization and an approval transaction remain outstanding. |
+| Solana | Ed25519 precompile, Anchor verifier, authority and recipient binding, nullifier accounts | Mainnet issuer initialized. Approval verification pending. |
 | Developer experience | Dashboard, playground, public verification, API docs, OpenAPI, vanilla JavaScript example | The dashboard supports individual developers. Team roles and billing remain planned. |
 
 ## Architecture and recent fixes
@@ -81,7 +81,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 | Type checks and lint | Passed | Workspace TypeScript and web ESLint |
 | Previous [CI baseline](https://github.com/tactveil/tactveil/actions/runs/50105923901) | Passed | Production build, 12 acceptance checks, six dashboard scenarios, playground, ten accessibility pages, Rust tests, dependency audit and secret scanning |
 | Public service checks on 17 December | Passed | Homepage, capabilities and signing keys returned HTTP 200. A TLS 1.3 handshake negotiated X25519MLKEM768. |
-| Mainnet check on 17 December | Incomplete | [Program](https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV) executable, config account absent. No mainnet approval verified. |
+| Mainnet initialization | Passed | [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. Mainnet approval and replay verification remain pending. |
 
 ## Remaining work in priority order
 
@@ -89,7 +89,6 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 |---|---|---|
 | P0 | Deploy the updated service | Verify trusted proxy hops, database permissions and per-client quotas. Run sign-in, session exchange, approval and replay checks on a dedicated production test project. |
 | P1 | Release automation | Add npm provenance and run the quickstart against published versions in CI. |
-| P0 | Initialize mainnet after verifying issuer custody | Confirm the trust anchor independently. Check the configuration, record a successful mainnet transaction and show replay rejection before enabling public approval claims. |
 | P1 | Protect signing and upgrade authority | Adopt managed key custody, rehearse master-key rotation, publish a verifiable program build and IDL, and move upgrades to multisig. |
 | P1 | Establish operational readiness | Restore an isolated backup, reconcile revocations, measure recovery time, exercise alerts and load-test beyond the previous 50-concurrent baseline. |
 | P1 | Expand assurance | Test physical phones, laptops and hardware keys. Add standardized known-answer vectors, automate validator integration in CI and commission an independent review. The [internal review](docs/security/review-2026-12-15.md) covers an earlier revision. |

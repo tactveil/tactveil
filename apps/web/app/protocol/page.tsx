@@ -7,7 +7,8 @@ export default function Protocol() {
   return (
     <Page title="Verify authorizations on Solana" lead="For applications that need on-chain enforcement: a Solana program checks a Tactveil issuer signature over the exact action and burns a nullifier in the same transaction as the protected instruction.">
       <p>Built with Anchor 1.2.2 and tested end to end on a local Solana validator: a Tactveil-attested passkey approval is checked and burned on-chain in about 20,600 compute units, and a replay of the same approval is rejected.</p>
-      <p>The mainnet program is deployed. Its <a href="https://explorer.solana.com/address/E7ztqP2Hy3BwKsaDc8jRRBFh8GmDhsdoAa53CgaCQXmH">issuer configuration account</a> still needs initialization before mainnet approvals can be consumed. ML-DSA-65 verification runs off-chain.</p>
+      <p>The mainnet program is deployed. Its <a href="https://explorer.solana.com/address/E7ztqP2Hy3BwKsaDc8jRRBFh8GmDhsdoAa53CgaCQXmH">issuer configuration account</a> was <a href="https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8">initialized on mainnet</a>. ML-DSA-65 verification runs off-chain.</p>
+      <p>Mainnet approval and replay verification remain pending.</p>
       <h2>How verification works</h2>
       <ol>
         <li>Call <code>attestSolana</code> with the authorization to receive an Ed25519 signature over a 193-byte message. Calling <code>verifyAuthorization</code> first would consume the approval before attestation.</li>

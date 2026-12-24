@@ -69,7 +69,7 @@ const MODULES: Omit<ModuleEntry, "codeHtml">[] = [
     name: "Protocol",
     href: "/protocol",
     line: "Verify approvals on Solana",
-    detail: "The Solana program checks an Ed25519 attestation and blocks replay. ML-DSA-65 verification runs on your server. Mainnet issuer setup is pending.",
+    detail: "The Solana program checks an Ed25519 attestation and blocks replay. ML-DSA-65 verification runs on your server. See the issuer initialization on the protocol page.",
     crypto: "Native Ed25519 program with instruction introspection and nullifier accounts, tested end to end on a Solana validator.",
   },
 ];

@@ -19,7 +19,7 @@ export default function Developers() {
       <CodeBlock code={`npm install @tactveil/sdk @tactveil/server
 # Optional Solana integration
 npm install @tactveil/solana @solana/web3.js@1`} />
-      <p>Solana verification uses Ed25519. The mainnet issuer still requires initialization. The default server policy verifies both Ed25519 and ML-DSA-65.</p>
+      <p>Solana verification uses Ed25519. The mainnet issuer is initialized. The default server policy verifies both Ed25519 and ML-DSA-65.</p>
       <h2>Errors</h2>
       <p>Every SDK error carries a stable <code>code</code>. In the browser: <code>cancelled</code>, <code>rp_mismatch</code>, <code>credential_exists</code>, <code>network_error</code>, <code>not_enrolled</code>, plus any API error code. On the server, <code>TactveilApiError</code> includes the HTTP status and request ID, and <code>TokenError</code> uses codes such as <code>downgrade</code>, <code>bad_signature</code>, <code>expired</code> and <code>wrong_digest</code>.</p>
       <h2>Browser support</h2>
