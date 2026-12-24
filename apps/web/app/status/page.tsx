@@ -34,10 +34,11 @@ export default async function Status() {
             <tr key={n}><td>{n}</td><td className={ok ? "!text-pass" : "!text-fail"}>{ok ? "operational" : "failing"}</td><td>{d}</td><td>{ms} ms</td></tr>
           ))}
           {programId && (
-            <tr><td>Solana verifier</td><td>configured</td><td>{cluster}, program <code>{programId}</code></td><td>-</td></tr>
+            <tr><td>Solana verifier</td><td>Program selected</td><td>{cluster}, program <code>{programId}</code></td><td>-</td></tr>
           )}
         </tbody>
       </table>
+      <p>Solana mainnet issuer initialization is pending. The database and signing checks above cover the web API. <a href="https://explorer.solana.com/address/E7ztqP2Hy3BwKsaDc8jRRBFh8GmDhsdoAa53CgaCQXmH">Check the issuer account</a>.</p>
     </Page>
   );
 }

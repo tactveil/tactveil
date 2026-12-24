@@ -18,7 +18,7 @@ const STEPS = [
   },
   {
     title: "Spend.",
-    body: "Every approval works exactly once. A replayed token is rejected, in your database or on Solana inside the same transaction.",
+    body: "Consume each approval once on your server. The Solana verifier checks Ed25519 and rejects replays in local validator tests. Mainnet issuer setup is pending.",
   },
 ];
 

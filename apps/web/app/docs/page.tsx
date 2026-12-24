@@ -147,7 +147,9 @@ await tv.verifyPrivateProof(p, { scope: "proposal-42" });  // scope comes from Y
         <p>See <Link href="/protocol">Protocol</Link>. The mainnet program is deployed. Production issuer configuration and a mainnet approval are pending.</p>
 
         <h2 id="api">REST API reference</h2>
-        <p>Base path <code>/api/v1</code>. Responses are <code>{"{ data, requestId }"}</code> or <code>{"{ error: { code, message }, requestId }"}</code>. Machine-readable: <a href="/api/openapi">OpenAPI 3.1</a>.</p>
+        <p><Link href="/api" prefetch={false}>API index</Link> · <Link href="/api/health" prefetch={false}>Health</Link></p>
+        <p>Use <code>https://tactveil.com/api/v1</code> for REST requests. The browser and server SDKs append the path automatically. Keep the default SDK origin <code>https://tactveil.com</code>.</p>
+        <p>Health returns <code>status</code> with HTTP 200 or 503. Other v1 responses are <code>{"{ data, requestId }"}</code> or <code>{"{ error: { code, message }, requestId }"}</code>. Machine-readable: <a href="/api/openapi">OpenAPI 3.1</a>.</p>
         <table>
           <thead><tr><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
           <tbody>

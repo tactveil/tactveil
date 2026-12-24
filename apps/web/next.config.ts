@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "@semaphore-protocol/proof", "@semaphore-protocol/core", "snarkjs"],
   outputFileTracingIncludes: { "/api/**": ["./lib/schema.sql"], "/dashboard/**": ["./lib/schema.sql"] },
   async rewrites() {
-    return [{ source: "/health", destination: "/api/v1/health" }];
+    return ["/health", "/api/health"].map((source) => ({ source, destination: "/api/v1/health" }));
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

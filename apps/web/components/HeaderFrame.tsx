@@ -48,20 +48,20 @@ export function HeaderFrame({ nav, actions, logo }: { nav: NavItem[]; actions: R
         <Link href="/" aria-label="Tactveil home" className="shrink-0">
           {logo}
         </Link>
-        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 text-sm md:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 text-sm min-[1120px]:flex">
           {nav.map((n) => {
             const active = pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href.replace(/\/[^/]+$/, "") + "/") && n.href.startsWith("/products"));
             return (
-              <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`rounded-full px-3 py-1.5 transition-colors ${active ? "text-ink" : "text-slate hover:text-ink"}`}>
+              <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`rounded-full px-2 py-1.5 transition-colors ${active ? "text-ink" : "text-slate hover:text-ink"}`}>
                 {n.label}
               </Link>
             );
           })}
         </nav>
-        <div className="ml-auto hidden items-center gap-2 text-sm md:flex">{actions}</div>
+        <div className="ml-auto hidden items-center gap-2 text-sm min-[1120px]:flex">{actions}</div>
         <button
           type="button"
-          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-ink md:hidden"
+          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-ink min-[1120px]:hidden"
           aria-expanded={open}
           id="menu-toggle"
           aria-controls={open ? "mobile-menu" : undefined}
@@ -82,7 +82,7 @@ export function HeaderFrame({ nav, actions, logo }: { nav: NavItem[]; actions: R
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line/80 bg-obsidian/90 p-5 backdrop-blur-xl md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line/80 bg-obsidian/90 p-5 backdrop-blur-xl min-[1120px]:hidden"
           >
             <nav aria-label="Main (mobile)" className="grid gap-1">
               {nav.map((n) => (

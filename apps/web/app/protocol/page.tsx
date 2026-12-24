@@ -10,7 +10,7 @@ export default function Protocol() {
       <p>The mainnet program is deployed. Its <a href="https://explorer.solana.com/address/E7ztqP2Hy3BwKsaDc8jRRBFh8GmDhsdoAa53CgaCQXmH">issuer configuration account</a> still needs initialization before mainnet approvals can be consumed. ML-DSA-65 verification runs off-chain.</p>
       <h2>How verification works</h2>
       <ol>
-        <li>Your backend verifies a TVA1 authorization as usual, then asks Tactveil for a Solana attestation: an Ed25519 signature over a 193-byte message.</li>
+        <li>Call <code>attestSolana</code> with the authorization to receive an Ed25519 signature over a 193-byte message. Calling <code>verifyAuthorization</code> first would consume the approval before attestation.</li>
         <li>The transaction contains the native Ed25519 program instruction followed by <code>verify_and_consume</code>.</li>
         <li>The program loads the previous instruction from the instructions sysvar. It requires it to be the Ed25519 program, with exactly one signature whose data lives inside that same instruction. The public key must equal the configured issuer, and the message must equal the expected bytes exactly.</li>
         <li>It checks expiry against the cluster clock and creates a nullifier account derived from the nonce. A second use fails because the account already exists.</li>

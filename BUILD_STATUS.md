@@ -1,6 +1,6 @@
 # Tactveil project and SDK release report
 
-**Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. Public npm distribution and production Solana approvals remain open. A GitHub push does not deploy the web service.
+**Release assessment — controlled integration testing.** A developer can build the three SDKs from source, install the compiled packages and test an approval through a local Solana validator. All three SDKs are [published on npm](https://www.npmjs.com/~tactveil) at 0.2.0. Mainnet issuer initialization remains open. A GitHub push does not deploy the web service.
 
 This report covers the [previous fixes](https://github.com/tactveil/tactveil/compare/c9de646...b38cf40) and the [SDK changes through edf9be6](https://github.com/tactveil/tactveil/compare/b38cf40...edf9be6). Public infrastructure observations below were made on 17 December 2026. The SDK checks below cover the subsequent 0.2.0 packaging update.
 
@@ -24,7 +24,7 @@ Six regression cases cover malformed success responses, non-JSON service errors 
 
 ## Package update · 0.2.0
 
-The browser, server and Solana SDKs are versioned at 0.2.0 in source. Each `pnpm pack` cleans its generated output and rebuilds JavaScript and declarations, preventing obsolete chunks from entering the archive. All three tarballs passed a clean consumer install, strict TypeScript checks and runtime imports, including React. No npm publish or release tag was created.
+The browser, server and Solana SDKs are versioned at 0.2.0 in source. Each `pnpm pack` cleans its generated output and rebuilds JavaScript and declarations, preventing obsolete chunks from entering the archive. All three tarballs passed a clean consumer install, strict TypeScript checks and runtime imports, including React. The public registry downloads match the tested archives.
 
 The [dependency patch](https://github.com/tactveil/tactveil/commit/5f9c213) updates Next.js and eslint-config-next to 16.5.3, Tailwind CSS and its Turbopack integration to 4.3.5, SimpleWebAuthn server to 14.2.1, Lenis to 1.3.31 and React declarations to 19.3.4. The frozen install, production build, type checks, lint and 66 workspace tests passed. The validator-only test was skipped during this patch run. Its result below is from the preceding SDK integration run.
 
@@ -46,7 +46,7 @@ A developer creates a project, registers trusted origins and receives separate b
 
 ## Architecture and recent fixes
 
-The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a Rust Anchor program. The service defines 21 v1 endpoints in [one table](apps/web/lib/api.ts). PostgreSQL stores tenant records, issuer metadata, authorization state and shared request limits. Development uses embedded PGlite. The browser receives a publishable key. Secret keys stay on the application backend.
+The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a Rust Anchor program. The service defines 21 v1 endpoints in [one table](apps/web/lib/api.ts) plus a separate [readiness endpoint](https://tactveil.com/api/v1/health). PostgreSQL stores tenant records, issuer metadata, authorization state and shared request limits. Development uses embedded PGlite. The browser receives a publishable key. Secret keys stay on the application backend.
 
 | Earlier issue | Resolution in the repository |
 |---|---|
@@ -68,7 +68,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 
 **Using the new flow.** Choose the spending path once. For an off-chain action, call `verifyAuthorization` with the session subject. For an on-chain action, call `attestSolana` instead. Derive the recipient and authority from the intended operation and include the destination in the approved payload. Pass the response and expected accounts to `buildAttestationInstructions`. Keep the two instructions adjacent. The on-chain verifier checks the issuer signature. See the [full integration test](apps/web/tests/solana.e2e.test.ts).
 
-**Installation.** Run `pnpm install --frozen-lockfile` and `pnpm -r --filter './packages/**' build` from the repository root. Run `pnpm pack` inside each package directory. Install the generated tarballs into the consumer application. The browser package includes the optional React entry point. The successful local install does not establish npm availability.
+**Installation.** Run `pnpm install --frozen-lockfile` and `pnpm -r --filter './packages/**' build` from the repository root. Run `pnpm pack` inside each package directory. Install the generated tarballs into the consumer application. The browser package includes the optional React entry point. For registry installation, see the [SDK guide](https://tactveil.com/developers).
 
 ## Verification and evidence
 
@@ -88,7 +88,7 @@ The pnpm workspace contains the Next.js 16 service, three TypeScript SDKs and a 
 | Priority | Work | Evidence needed to close |
 |---|---|---|
 | P0 | Deploy the updated service | Verify trusted proxy hops, database permissions and per-client quotas. Run sign-in, session exchange, approval and replay checks on a dedicated production test project. |
-| P0 | Publish all three scoped packages | Publish with provenance, install from the registry in a clean app and run the quickstart. The last public lookups returned 404. |
+| P1 | Release automation | Add npm provenance and run the quickstart against published versions in CI. |
 | P0 | Initialize mainnet after verifying issuer custody | Confirm the trust anchor independently. Check the configuration, record a successful mainnet transaction and show replay rejection before enabling public approval claims. |
 | P1 | Protect signing and upgrade authority | Adopt managed key custody, rehearse master-key rotation, publish a verifiable program build and IDL, and move upgrades to multisig. |
 | P1 | Establish operational readiness | Restore an isolated backup, reconcile revocations, measure recovery time, exercise alerts and load-test beyond the previous 50-concurrent baseline. |

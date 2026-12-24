@@ -31,7 +31,7 @@ interface Evidence {
 }
 
 export default function Verify() {
-  const repo = process.env.TACTVEIL_REPO_URL;
+  const repo = process.env.TACTVEIL_REPO_URL || "https://github.com/tactveil/tactveil";
   const programId = process.env.NEXT_PUBLIC_TACTVEIL_SOLANA_PROGRAM_ID;
   const cluster = process.env.NEXT_PUBLIC_TACTVEIL_SOLANA_CLUSTER ?? "devnet";
   const evidence: Evidence[] = [
@@ -41,7 +41,7 @@ export default function Verify() {
     { claim: "Zero-knowledge membership proofs are real Groth16 proofs", check: <><Link href="/playground#private">Playground: prove membership</Link> generates a Semaphore v4 proof in your browser; the server verifies it and rejects a reused nullifier.</> },
     { claim: "Passkey sign-in with no passwords", check: <><Link href="/signup">Create an account</Link>: the dashboard itself signs in only with passkeys.</> },
     { claim: "The SDKs are published on npm", check: <><a href="https://www.npmjs.com/package/@tactveil/sdk">@tactveil/sdk</a>, <a href="https://www.npmjs.com/package/@tactveil/server">@tactveil/server</a> and <a href="https://www.npmjs.com/package/@tactveil/solana">@tactveil/solana</a>.</> },
-    { claim: "API readiness", check: <>The SDKs use <code>https://tactveil.com</code>. <Link href="/api/v1/health" prefetch={false}>GET /api/v1/health</Link> checks database connectivity and the active issuer key pair. <Link href="/protocol">Solana mainnet setup</Link> is separate.</> },
+    { claim: "API readiness", check: <><Link href="/api" prefetch={false}>API index</Link>. SDK origin <code>https://tactveil.com</code>. <Link href="/api/v1/health" prefetch={false}>GET /api/v1/health</Link> checks database connectivity and the active issuer key pair. <Link href="/protocol">Solana mainnet issuer initialization</Link> is pending. The program checks Ed25519 only. Your server checks ML-DSA-65 off-chain.</> },
     { claim: "The API is documented", check: <><Link href="/api/openapi" prefetch={false}>OpenAPI 3.1 document</Link>, generated from the same table that routes requests.</> },
     { claim: "The service is up", check: <><Link href="/status">Status</Link> runs live database and key checks on every load.</> },
     ...(programId

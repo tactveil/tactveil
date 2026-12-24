@@ -30,6 +30,7 @@ export function GET() {
   }
   return Response.json({
     openapi: "3.1.0",
+    servers: [{ url: "https://tactveil.com" }],
     info: { title: "Tactveil API", version: "0.1.0" },
     components: { securitySchemes: { secretKey: { type: "http", scheme: "bearer", description: "sk_test_… or sk_live_…" } } },
     paths,
