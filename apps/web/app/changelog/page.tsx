@@ -6,6 +6,13 @@ export const metadata: Metadata = { title: "Changelog", alternates: { canonical:
 export default function Changelog() {
   return (
     <Page title="Changelog">
+      <h2>0.1.2, 26 December 2026</h2>
+      <ul>
+        <li>New brand mark: a constructed fingerprint seal, used across the site, icons and package READMEs.</li>
+        <li>JellyJelly tip demo at /jellyjelly and in the playground: your passkey approves one exact tip on a live JellyJelly post, checked against the real post and accepted once. No funds move.</li>
+        <li>Every main page now has its own link preview image.</li>
+        <li>Signed NULL403 builder listing served at /.well-known/null403-builder.json.</li>
+      </ul>
       <h2>0.1.1, 16 December 2026</h2>
       <ul>
         <li>New site design: scroll-driven walkthrough of a passkey approval, module explorer, measured performance figures.</li>
