@@ -16,6 +16,14 @@ try {
   await page.getByText("Signed in. The backend").waitFor({ timeout: 30_000 });
   await page.getByRole("button", { name: "Approve withdrawal with passkey" }).click();
   await page.getByText("ML-DSA-65: valid").waitFor({ timeout: 30_000 });
+  // JellyJelly tip demo: live posts from api.jellyjelly.com, approval works once and only for its exact payload.
+  const jelly = page.locator("#jellyjelly");
+  await jelly.getByRole("button", { name: "Approve tip with passkey" }).first().click({ timeout: 30_000 });
+  await jelly.getByText(/Send the approved tip: accepted/).waitFor({ timeout: 30_000 });
+  await jelly.getByRole("button", { name: "Replay it" }).click();
+  await jelly.getByText(/Replay it: rejected/).waitFor();
+  await jelly.getByRole("button", { name: "Raise the amount" }).click();
+  await jelly.getByText(/Raise the amount: rejected/).waitFor();
   await page.getByRole("button", { name: "Enroll a private credential" }).click();
   await page.getByRole("button", { name: "Generate proof: vote yes" }).waitFor({ state: "attached" });
   await page.waitForFunction(() => ![...document.querySelectorAll("button")].find((b) => b.textContent?.includes("Generate proof"))?.hasAttribute("disabled"), null, { timeout: 30_000 });
@@ -30,7 +38,7 @@ try {
   await page.getByRole("button", { name: "Run encapsulation and decapsulation" }).click();
   await page.getByText("Both sides derived the same shared secret.").waitFor();
   assert.deepEqual(errors, [], `console errors: ${errors.join(" | ")}`);
-  console.log("playground: PASS (passkey, hybrid approval, ZK prove/verify/tamper, ML-DSA, ML-KEM; no CSP errors)");
+  console.log("playground: PASS (passkey, hybrid approval, JellyJelly tip, ZK prove/verify/tamper, ML-DSA, ML-KEM; no CSP errors)");
 } finally {
   await browser.close();
 }

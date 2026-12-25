@@ -1,10 +1,11 @@
 import { z } from "zod";
-import { actionDigest, verifyToken, type SignatureAlg } from "@tactveil/server";
-import { body, forbidden, notFound, route, ApiError } from "@/lib/http";
+import { actionDigest, verifyToken, type JsonValue, type SignatureAlg } from "@tactveil/server";
+import { bad, body, forbidden, notFound, route, ApiError } from "@/lib/http";
 import { demoProject, ORIGIN } from "@/lib/developer";
 import { publishedKeys } from "@/lib/crypto";
 import * as flows from "@/lib/flows";
 import * as priv from "@/lib/private";
+import { jellyById, recentJellies, JELLY_ID } from "@/lib/jellyjelly";
 
 /**
  * Backend of the public playground. It plays the role of "your backend" for the demo project,
@@ -12,6 +13,31 @@ import * as priv from "@/lib/private";
  */
 type Ctx = { params: Promise<{ action: string }> };
 const json = z.any();
+const MAX_TIP_MINOR = 1_000_000_000n;
+const Tip = z.object({
+  jellyId: z.string().regex(JELLY_ID),
+  to: z.string().min(1).max(64),
+  amountMinor: z.string().regex(/^[1-9][0-9]{0,18}$/),
+  mint: z.string().max(64),
+});
+
+type Project = Awaited<ReturnType<typeof demoProject>>["project"];
+
+/** Verify the token for exactly this action and payload, then burn it. */
+async function verifyAndConsume(project: Project, token: string, action: string, payload: JsonValue) {
+  const digest = actionDigest(project.id, action, payload);
+  const { keys } = await publishedKeys();
+  const t0 = performance.now();
+  let claims;
+  try {
+    claims = verifyToken(token, { keys, requiredAlgs: project.authz_algs as SignatureAlg[], audience: project.id, action, digest });
+  } catch (e) {
+    throw new ApiError(401, (e as { code?: string }).code ?? "invalid", (e as Error).message);
+  }
+  const verifyMs = Math.round((performance.now() - t0) * 100) / 100;
+  await flows.consumeAuthorization(project, claims.jti, digest);
+  return { valid: true, verifyMs, claims };
+}
 
 export const POST = route<Ctx>(
   async (req, ctx) => {
@@ -26,18 +52,18 @@ export const POST = route<Ctx>(
       }
       case "consume": {
         const b = await body(req, z.object({ token: z.string().max(16384), action: z.string().max(64), payload: json }));
-        const digest = actionDigest(project.id, b.action, b.payload);
-        const { keys } = await publishedKeys();
-        const t0 = performance.now();
-        let claims;
-        try {
-          claims = verifyToken(b.token, { keys, requiredAlgs: project.authz_algs as SignatureAlg[], audience: project.id, action: b.action, digest });
-        } catch (e) {
-          throw new ApiError(401, (e as { code?: string }).code ?? "invalid", (e as Error).message);
-        }
-        const verifyMs = Math.round((performance.now() - t0) * 100) / 100;
-        await flows.consumeAuthorization(project, claims.jti, digest);
-        return { valid: true, verifyMs, claims };
+        return verifyAndConsume(project, b.token, b.action, b.payload);
+      }
+      case "jellies":
+        return { posts: await recentJellies(3) };
+      case "jelly-tip": {
+        // Unofficial JellyJelly demo: check the tip against the live post, then verify and burn the approval. No funds move.
+        const b = await body(req, z.object({ token: z.string().max(16384), payload: Tip }));
+        const post = await jellyById(b.payload.jellyId);
+        if (!post.creators.includes(b.payload.to)) throw bad("recipient_not_on_jelly", "The recipient is not on this jelly");
+        if (b.payload.mint !== (post.mint?.id ?? "")) throw bad("mint_mismatch", "The tip token does not match this jelly");
+        if (BigInt(b.payload.amountMinor) > MAX_TIP_MINOR) throw bad("amount_too_large", "Tip amount is over the demo limit");
+        return { ...(await verifyAndConsume(project, b.token, "tip", b.payload)), sent: false };
       }
       case "private-verify": {
         const b = await body(req, z.object({ challengeId: z.string().max(100), action: z.string().max(64), payload: json, proof: z.record(z.string(), z.unknown()) }));

@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data:",
+    "img-src 'self' blob: data: https://dist.jellyjelly.com",
     "font-src 'self'",
     // ZK proving artifacts (Semaphore) and Solana RPC are fetched by the playground.
     "connect-src 'self' https://snark-artifacts.pse.dev https://api.devnet.solana.com",
