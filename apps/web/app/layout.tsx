@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "Passkey authentication, action-bound authorization, zero-knowledge private authorization and post-quantum signatures for your application, in a few lines of code.",
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "Tactveil", url: SITE },
+  openGraph: { type: "website", siteName: "Tactveil" },
   twitter: { card: "summary_large_image" },
 };
 
