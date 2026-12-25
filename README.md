@@ -11,7 +11,7 @@ Passkey sign-in, per-action approvals, zero-knowledge membership proofs and post
 <a href="https://explorer.solana.com/address/8r79y1XKnW82jo5PoG8khtuMKCiq69Cj3qHJsP3p42SV"><img src="https://img.shields.io/badge/Solana-mainnet-a7b2ff" alt="Solana mainnet program"></a>
 </p>
 
-<p align="center"><a href="https://tactveil.com">Website</a> · <a href="https://tactveil.com/playground">Playground</a> · <a href="https://tactveil.com/verify">Verify it yourself</a> · <a href="https://tactveil.com/docs">Docs</a></p>
+<p align="center"><a href="https://tactveil.com">Website</a> · <a href="https://tactveil.com/playground">Playground</a> · <a href="https://tactveil.com/jellyjelly">JellyJelly tip demo</a> · <a href="https://tactveil.com/verify">Verify it yourself</a> · <a href="https://tactveil.com/docs">Docs</a></p>
 
 ## Check the live service
 
