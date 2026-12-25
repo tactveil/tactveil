@@ -3,6 +3,7 @@ import { highlight } from "sugar-high";
 import { currentDeveloper } from "@/lib/developer";
 import { Logo } from "./RidgeMark";
 import { HeaderFrame, type NavItem } from "./HeaderFrame";
+import { ContractFull, ContractPill } from "./ContractAddress";
 
 const NAV: NavItem[] = [
   { href: "/products/auth", label: "Products" },
@@ -40,7 +41,7 @@ export async function SiteHeader() {
       </Link>
     </>
   );
-  return <HeaderFrame nav={NAV} actions={<><SocialLinks />{actions}</>} logo={<Logo />} />;
+  return <HeaderFrame nav={NAV} actions={<><ContractPill /><span className="hidden min-[1280px]:contents"><SocialLinks /></span>{actions}</>} logo={<Logo />} />;
 }
 
 const FOOTER: { heading: string; links: [string, string][] }[] = [
@@ -76,6 +77,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5 pb-8 text-xs text-slate sm:px-8">
         <p>© {new Date().getFullYear()} Tactveil</p>
+        <ContractFull />
         <p>Your users&apos; biometrics stay on their devices.</p>
       </div>
       <p aria-hidden className="pointer-events-none select-none px-3 text-center text-[clamp(5rem,21vw,19rem)] font-semibold leading-[0.78] tracking-[-0.06em] bg-gradient-to-b from-line-strong/80 to-transparent bg-clip-text text-transparent">
