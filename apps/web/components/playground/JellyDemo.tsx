@@ -2,7 +2,23 @@
 import { useEffect, useState } from "react";
 import type { AuthorizeResult } from "@tactveil/sdk";
 import { Button, ErrorNote, Field, Ledger, Verdict, inputClass } from "../ui";
+import { BrandMark } from "../RidgeMark";
 import { backend, COSE, errMsg, usePlayground } from "./context";
+
+/** Tactveil × JellyJelly lockup. JellyJelly's wordmark, recoloured for a dark background. */
+function Lockup() {
+  return (
+    <div className="flex items-center gap-4" aria-label="Tactveil and JellyJelly">
+      <span className="flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-ink">
+        <BrandMark className="h-7 w-7 text-lavender" />
+        Tactveil
+      </span>
+      <span aria-hidden className="text-xl font-light text-slate">×</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/partners/jellyjelly-logo.svg" alt="JellyJelly" width={100} height={30} className="h-[30px] w-auto" />
+    </div>
+  );
+}
 
 interface JellyPost {
   id: string;
@@ -13,7 +29,7 @@ interface JellyPost {
 }
 type TipPayload = { jellyId: string; to: string; amountMinor: string; mint: string };
 
-/** Unofficial demo: tip a creator on a live JellyJelly post, approved with a passkey. No funds move. */
+/** Tactveil × JellyJelly: tip a creator on a live JellyJelly post, approved with a passkey. No funds move. */
 export function JellyDemo() {
   const { client, session } = usePlayground();
   const [posts, setPosts] = useState<JellyPost[] | null>(null);
@@ -55,10 +71,17 @@ export function JellyDemo() {
     }
   };
 
-  if (!session) return <p className="text-sm text-slate">Create or sign in with a passkey above first.</p>;
+  if (!session)
+    return (
+      <div className="space-y-5">
+        <Lockup />
+        <p className="text-sm text-slate">Create or sign in with a passkey above first.</p>
+      </div>
+    );
 
   return (
     <div className="space-y-5">
+      <Lockup />
       <Field label="Tip amount (minor units, string)">
         <input className={`${inputClass} max-w-xs`} value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, "").slice(0, 10))} inputMode="numeric" />
       </Field>

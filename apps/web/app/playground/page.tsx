@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 const DEMOS = [
   { id: "passkey", title: "Sign in with a passkey", body: "Registers a temporary passkey on this device and signs you in. Playground accounts are deleted after 24 hours.", C: PasskeyDemo },
   { id: "verify", title: "Approve one exact action", body: "Your passkey approves a specific withdrawal. The backend accepts it once, for that payload only.", C: VerifyDemo },
-  { id: "jellyjelly", title: "Tip a JellyJelly creator", body: "Unofficial demo, not affiliated with JellyJelly. Live posts from JellyJelly's public API: your passkey approves one exact tip, and the backend checks it against the real post. No funds move.", C: JellyDemo },
+  { id: "jellyjelly", title: "Tactveil × JellyJelly: passkey-approved tips", body: "Tip a creator on a live JellyJelly post. Your passkey approves that one exact tip, and the backend checks it against the real post before accepting it once. Demo mode: no funds move.", C: JellyDemo },
   { id: "device", title: "Device risk, with consent", body: "An optional risk signal from the open-source FingerprintJS library. It can raise a step-up; it can never sign anyone in.", C: DeviceDemo },
   { id: "private", title: "Prove membership without saying who", body: "A real zero-knowledge proof that some enrolled member voted, generated in your browser and checked by the backend.", C: PrivateDemo },
   { id: "ml-dsa", title: "Post-quantum signature", body: "Sign and verify with ML-DSA-65, then change the message and watch verification fail.", C: PqSignatureDemo },
