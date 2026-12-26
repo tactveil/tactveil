@@ -28,7 +28,8 @@ function Lockup() {
         Tactveil
       </span>
       <span aria-hidden className="text-xl font-light text-slate">×</span>
-      <span className="font-mono text-lg font-semibold tracking-[0.08em] text-ink">NULL403</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/partners/null403-logo.svg" alt="NULL403" width={119} height={36} className="h-9 w-auto" />
     </div>
   );
 }
