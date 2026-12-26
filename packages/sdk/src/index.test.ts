@@ -155,3 +155,15 @@ it.each([
   await expect(new Tactveil(KEY).project()).rejects.toMatchObject({ code, requestId: "req_interrupted" });
   expect(request).toHaveBeenCalledTimes(1);
 });
+
+describe("constructor options", () => {
+  it.each(["http://tv.example", "ftp://localhost", "not a url", "http://localhost.evil.com"])("rejects apiUrl %s", (apiUrl) => {
+    expect(() => new Tactveil(KEY, { apiUrl })).toThrow(expect.objectContaining({ code: "invalid_api_url" }));
+  });
+  it.each(["", "https://tv.example", "http://localhost:3000", "http://127.0.0.1:3100", "http://[::1]:3000", "http://app.localhost"])("accepts apiUrl %j", (apiUrl) => {
+    expect(() => new Tactveil(KEY, { apiUrl })).not.toThrow();
+  });
+  it.each([0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY])("rejects timeoutMs %s", (timeoutMs) => {
+    expect(() => new Tactveil(KEY, { apiUrl: API, timeoutMs })).toThrow(expect.objectContaining({ code: "invalid_timeout" }));
+  });
+});

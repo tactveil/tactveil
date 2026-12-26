@@ -78,6 +78,25 @@ export interface Capabilities {
 const DEFAULT_API = "https://tactveil.com";
 const PRIVATE_KEY_PREFIX = "tactveil:private:";
 const CREDENTIAL_KEY_PREFIX = "tactveil:credential:";
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/** Sign-in codes and approvals cross this origin: https, http to this machine, or "" for same-origin relative calls. */
+function assertApiUrl(api: string): void {
+  if (api === "") return;
+  let url: URL;
+  try {
+    url = new URL(api);
+  } catch {
+    throw new TactveilError("invalid_api_url", "apiUrl must be an absolute URL");
+  }
+  const loopback = LOOPBACK_HOSTS.has(url.hostname) || url.hostname.endsWith(".localhost");
+  if (url.protocol === "https:" || (url.protocol === "http:" && loopback)) return;
+  throw new TactveilError("invalid_api_url", "apiUrl must use https (http is allowed only for localhost)");
+}
+
+function assertTimeout(ms: number): void {
+  if (!Number.isSafeInteger(ms) || ms < 1) throw new TactveilError("invalid_timeout", "timeoutMs must be a positive whole number of milliseconds");
+}
 
 export class Tactveil {
   private readonly api: string;
@@ -94,6 +113,8 @@ export class Tactveil {
     if (!/^pk_(test|live)_/.test(publishableKey)) throw new TactveilError("invalid_key", "expected a pk_test_ or pk_live_ publishable key");
     this.api = (opts.apiUrl ?? DEFAULT_API).replace(/\/$/, "");
     this.timeoutMs = opts.timeoutMs ?? 30_000;
+    assertApiUrl(this.api);
+    assertTimeout(this.timeoutMs);
   }
 
   static async capabilities(): Promise<Capabilities> {
