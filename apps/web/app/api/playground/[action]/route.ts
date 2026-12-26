@@ -6,6 +6,8 @@ import { publishedKeys } from "@/lib/crypto";
 import * as flows from "@/lib/flows";
 import * as priv from "@/lib/private";
 import { jellyById, recentJellies, JELLY_ID } from "@/lib/jellyjelly";
+import { approve, checkApprovalRequest, createIdentity, type Identity, type SignedApprovalRequest, type SignedIdentityCard } from "null403";
+import { null403Payload, NULL403_ACTION, NULL403_AUDIENCE } from "@/lib/null403";
 
 /**
  * Backend of the public playground. It plays the role of "your backend" for the demo project,
@@ -20,6 +22,10 @@ const Tip = z.object({
   amountMinor: z.string().regex(/^[1-9][0-9]{0,18}$/),
   mint: z.string().max(64),
 });
+
+// shortcut: one demo approver key per server instance; a real deployment loads the principal's key from a secret store.
+let approver: Identity | null = null;
+const demoApprover = () => (approver ??= createIdentity({ role: "principal", label: "tactveil-passkey" }));
 
 type Project = Awaited<ReturnType<typeof demoProject>>["project"];
 
@@ -64,6 +70,18 @@ export const POST = route<Ctx>(
         if (b.payload.mint !== (post.mint?.id ?? "")) throw bad("mint_mismatch", "The tip token does not match this jelly");
         if (BigInt(b.payload.amountMinor) > MAX_TIP_MINOR) throw bad("amount_too_large", "Tip amount is over the demo limit");
         return { ...(await verifyAndConsume(project, b.token, "tip", b.payload)), sent: false };
+      }
+      case "null403-approve": {
+        // The browser plays the agent. Check its signed request, then the passkey approval of that exact request, then sign the one-time grant.
+        const b = await body(req, z.object({ token: z.string().max(16384), request: z.record(z.string(), z.unknown()), agentCard: z.record(z.string(), z.unknown()) }));
+        const agent = b.agentCard as unknown as SignedIdentityCard;
+        const check = checkApprovalRequest(b.request, { agent });
+        if (!check.ok) throw bad("invalid_agent_request", check.reason);
+        if (check.request.audience !== NULL403_AUDIENCE) throw bad("wrong_audience", "The request is for another service");
+        const payload = null403Payload(b.request as unknown as SignedApprovalRequest);
+        const verified = await verifyAndConsume(project, b.token, NULL403_ACTION, payload);
+        const grant = approve({ issuer: demoApprover(), request: b.request, agent, ttlSeconds: 300 });
+        return { ...verified, grant, issuer: demoApprover().card };
       }
       case "private-verify": {
         const b = await body(req, z.object({ challengeId: z.string().max(100), action: z.string().max(64), payload: json, proof: z.record(z.string(), z.unknown()) }));
