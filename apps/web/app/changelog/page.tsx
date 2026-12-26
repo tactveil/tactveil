@@ -12,6 +12,7 @@ export default function Changelog() {
         <li>JellyJelly tip demo at /jellyjelly and in the playground: your passkey approves one exact tip on a live JellyJelly post, checked against the real post and accepted once. No funds move.</li>
         <li>Every main page now has its own link preview image.</li>
         <li>Signed NULL403 builder listing served at /.well-known/null403-builder.json.</li>
+        <li>The Tactveil token contract address is shown in the header and footer, with one-click copy.</li>
       </ul>
       <h2>0.1.1, 16 December 2026</h2>
       <ul>
