@@ -6,6 +6,11 @@ export const metadata: Metadata = { title: "Changelog", alternates: { canonical:
 export default function Changelog() {
   return (
     <Page title="Changelog">
+      <h2>0.1.3, 26 December 2026</h2>
+      <ul>
+        <li>NULL403 demo in the playground: an AI agent asks through NULL403 for one action its grant does not cover. Your passkey approves that exact signed request, and the backend then signs a one-time NULL403 grant. Replays and swapped requests are refused.</li>
+        <li>Server SDK: canonical JSON rejects non-plain objects, and the secret key is only sent over HTTPS (or HTTP to localhost).</li>
+      </ul>
       <h2>0.1.2, 26 December 2026</h2>
       <ul>
         <li>New brand mark: a constructed fingerprint seal, used across the site, icons and package READMEs.</li>
