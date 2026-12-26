@@ -21,6 +21,11 @@ export function canonicalJson(value: unknown): string {
       return String(value);
     case "object": {
       if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+      const proto = Object.getPrototypeOf(value);
+      // A Date, Map or class instance would otherwise encode as "{}" and collide with other payloads.
+      if (proto !== Object.prototype && proto !== null) {
+        throw new TypeError("canonicalJson: only plain objects and arrays are supported");
+      }
       const entries = Object.keys(value as object)
         .sort()
         .map((k) => {

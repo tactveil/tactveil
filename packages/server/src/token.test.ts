@@ -29,6 +29,11 @@ describe("canonical encoding", () => {
   it("rejects floats so digests stay language independent", () => {
     expect(() => canonicalJson({ amount: 2.5 })).toThrow(/safe integers/);
   });
+  it("rejects dates, maps and class instances instead of encoding them as {}", () => {
+    expect(() => canonicalJson({ at: new Date(0) })).toThrow(/plain objects/);
+    expect(() => canonicalJson(new Map([["a", 1]]))).toThrow(/plain objects/);
+    expect(canonicalJson(Object.assign(Object.create(null), { a: 1 }))).toBe('{"a":1}');
+  });
   it("digest changes when any payload field changes", () => {
     expect(actionDigest("prj_a", "withdraw", payload)).not.toBe(actionDigest("prj_a", "withdraw", { ...payload, destination: "attacker" }));
     expect(actionDigest("prj_a", "withdraw", payload)).not.toBe(actionDigest("prj_b", "withdraw", payload));
