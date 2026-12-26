@@ -22,6 +22,10 @@ it.each(["http://localhost:3000", "http://127.0.0.1:3100", "http://[::1]:3000", 
   expect(() => new TactveilServer({ baseUrl, secretKey: "sk_test_" + "x".repeat(24) })).not.toThrow();
 });
 
+it.each([0, -1, 1.5, Number.NaN])("rejects timeoutMs %s", (timeoutMs) => {
+  expect(() => new TactveilServer({ timeoutMs, secretKey: "sk_test_" + "x".repeat(24) })).toThrow(/timeoutMs/);
+});
+
 it("rejects empty success envelopes with the request ID", async () => {
   vi.stubGlobal("fetch", async () => Response.json({ requestId: "req_1" }));
   const client = new TactveilServer({ secretKey: "sk_test_" + "x".repeat(24) });

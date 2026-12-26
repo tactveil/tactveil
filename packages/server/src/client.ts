@@ -95,6 +95,9 @@ export class TactveilServer {
     this.baseUrl = (opts.baseUrl ?? "https://tactveil.com").replace(/\/$/, "");
     assertSafeBaseUrl(this.baseUrl);
     this.timeoutMs = opts.timeoutMs ?? 10_000;
+    if (!Number.isSafeInteger(this.timeoutMs) || this.timeoutMs < 1) {
+      throw new TypeError("TactveilServer: timeoutMs must be a positive whole number of milliseconds");
+    }
     this.requiredAlgs = [...(opts.requiredAlgs ?? HYBRID_POLICY)];
   }
 
