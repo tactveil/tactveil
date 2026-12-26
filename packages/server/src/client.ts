@@ -59,6 +59,22 @@ export interface SolanaAttestation {
   message: string;
 }
 
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/** The secret key travels in every request, so plain HTTP is allowed only to this machine. */
+function assertSafeBaseUrl(baseUrl: string): void {
+  let url: URL;
+  try {
+    url = new URL(baseUrl);
+  } catch {
+    throw new TypeError("TactveilServer: baseUrl must be an absolute URL");
+  }
+  if (url.protocol === "https:") return;
+  const loopback = LOOPBACK_HOSTS.has(url.hostname) || url.hostname.endsWith(".localhost");
+  if (url.protocol === "http:" && loopback) return;
+  throw new TypeError("TactveilServer: baseUrl must use https (http is allowed only for localhost)");
+}
+
 const KEY_CACHE_MS = 5 * 60_000;
 
 export class TactveilServer {
@@ -77,6 +93,7 @@ export class TactveilServer {
       throw new TypeError("TactveilServer: secretKey must be an sk_test_ or sk_live_ key");
     }
     this.baseUrl = (opts.baseUrl ?? "https://tactveil.com").replace(/\/$/, "");
+    assertSafeBaseUrl(this.baseUrl);
     this.timeoutMs = opts.timeoutMs ?? 10_000;
     this.requiredAlgs = [...(opts.requiredAlgs ?? HYBRID_POLICY)];
   }

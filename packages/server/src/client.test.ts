@@ -14,6 +14,14 @@ it.each([
   expect(request).toHaveBeenCalledWith(origin + "/api/v1/sessions/exchange", expect.anything());
 });
 
+it.each(["http://tactveil.com", "ftp://localhost", "not a url", "http://localhost.evil.com"])("refuses to send the secret key to %s", (baseUrl) => {
+  expect(() => new TactveilServer({ baseUrl, secretKey: "sk_test_" + "x".repeat(24) })).toThrow(/baseUrl/);
+});
+
+it.each(["http://localhost:3000", "http://127.0.0.1:3100", "http://[::1]:3000", "http://api.localhost"])("allows plain HTTP to loopback %s", (baseUrl) => {
+  expect(() => new TactveilServer({ baseUrl, secretKey: "sk_test_" + "x".repeat(24) })).not.toThrow();
+});
+
 it("rejects empty success envelopes with the request ID", async () => {
   vi.stubGlobal("fetch", async () => Response.json({ requestId: "req_1" }));
   const client = new TactveilServer({ secretKey: "sk_test_" + "x".repeat(24) });
