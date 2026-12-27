@@ -123,4 +123,7 @@ it("converts the API hex response and rejects inconsistent destinations and enco
   expect(() => buildAttestationInstructions(att, { ...fields, recipient: authority })).toThrow(/message mismatch/);
   expect(() => buildAttestationInstructions(att, { ...fields, clusterTag: CLUSTER_TAG.mainnet })).toThrow(/cluster mismatch/);
   expect(() => buildAttestationInstructions({ ...att, signature: att.signature + "zz" }, fields)).toThrow(/128 hex/);
+  expect(buildAttestationInstructions({ ...att, message: att.message.toUpperCase() }, fields)).toEqual(buildAttestationInstructions(att, fields));
+  expect(() => buildAttestationInstructions(att, fields, expiresAt + 1)).toThrow(/expired/);
+  expect(() => buildAttestationInstructions(att, fields, expiresAt)).not.toThrow();
 });

@@ -149,16 +149,22 @@ export type SolanaAttestation = Omit<AuthorizationFields, "authority" | "recipie
   message: string;
 };
 
-/** Check the intended deployment and accounts before constructing the instruction pair. */
+/**
+ * Check the intended deployment, accounts and expiry before constructing the instruction pair.
+ * `now` is unix seconds; an expired attestation would only fail on-chain, after paying the fee.
+ */
 export function buildAttestationInstructions(
   attestation: SolanaAttestation,
   expected: Pick<AuthorizationFields, "programId" | "clusterTag" | "authority" | "recipient">,
+  now: number = Math.floor(Date.now() / 1000),
 ): [TransactionInstruction, TransactionInstruction] {
   if (!toPublicKey(expected.programId).equals(toPublicKey(attestation.programId)) || expected.clusterTag !== attestation.clusterTag) {
     throw new Error("attestation program or cluster mismatch");
   }
+  // Same rule as the program: valid while now <= expires_at.
+  if (BigInt(now) > toI64(attestation.expiresAt)) throw new Error("attestation expired");
   const fields = { ...attestation, authority: expected.authority, recipient: expected.recipient };
-  if (Buffer.from(buildAuthorizationMessage(fields)).toString("hex") !== attestation.message) {
+  if (Buffer.from(buildAuthorizationMessage(fields)).toString("hex") !== attestation.message.toLowerCase()) {
     throw new Error("attestation message mismatch");
   }
   if (!/^[0-9a-fA-F]{128}$/.test(attestation.signature)) throw new Error("signature must be 128 hex characters");
