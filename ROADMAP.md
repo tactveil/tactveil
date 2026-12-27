@@ -8,5 +8,5 @@ Ordered by what unblocks shipping, then by security value.
 4. **Organizations and teams**: members, roles, dashboard SSO.
 5. **Operations**: KMS/HSM-backed issuer keys; master-key rotation tooling; PostgreSQL row-level security as defense in depth; OpenTelemetry traces; audit-log export.
 6. **Cryptography**: NIST ACVP KATs in CI; ML-DSA-87 option (see docs/decisions/0004); in-circuit WebAuthn (P-256) verification for issuer-free fresh user verification, benchmarked against Noir/Circom; STARK-based membership for a transparent, hash-based option.
-7. **SDKs**: publish to npm; `@tactveil/nextjs` helpers; React Native.
+7. **SDKs**: `@tactveil/nextjs` helpers; React Native. (All three SDKs are on npm at 0.2.0.)
 8. **Billing**: plan limits on metered events (already recorded per project).
