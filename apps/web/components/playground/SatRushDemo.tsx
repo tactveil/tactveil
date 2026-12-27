@@ -2,6 +2,7 @@
 
 import { SATRUSH_TILE_COUNT } from "@/lib/satrush-config";
 import { useState } from "react";
+import { BrandMark } from "../RidgeMark";
 import { Button, ErrorNote, Field, inputClass, Verdict } from "../ui";
 import { backend, errMsg, usePlayground } from "./context";
 
@@ -38,6 +39,15 @@ export function SatRushDemo() {
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-ink">
+          <BrandMark className="h-7 w-7 text-lavender" />
+          Tactveil
+        </span>
+        <span aria-hidden className="text-xl font-light text-slate">×</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/partners/satrush-logo.png" alt="SatRush" width={478} height={106} className="h-7 w-auto" />
+      </div>
       <a className="text-sm underline" href="https://satrush.io/" target="_blank" rel="noopener noreferrer">View SatRush board ↗</a>
       {!session ? <p>Sign in with a passkey above to try it.</p> : (
         <div className="flex flex-wrap items-end gap-3">
