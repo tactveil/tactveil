@@ -1,3 +1,4 @@
+import { activeSatRushRound, satRushDeployment } from "@/lib/satrush";
 import { z } from "zod";
 import { actionDigest, verifyToken, type JsonValue, type SignatureAlg } from "@tactveil/server";
 import { bad, body, forbidden, notFound, route, ApiError } from "@/lib/http";
@@ -59,6 +60,18 @@ export const POST = route<Ctx>(
       case "consume": {
         const b = await body(req, z.object({ token: z.string().max(16384), action: z.string().max(64), payload: json }));
         return verifyAndConsume(project, b.token, b.action, b.payload);
+      }
+      case "satrush-round":
+      case "satrush-deploy": {
+        const request = action === "satrush-deploy"
+          ? await body(req, z.object({ token: z.string().max(16384), payload: satRushDeployment }))
+          : null;
+        const roundId = await activeSatRushRound().catch(() => null);
+        if (!roundId) throw new ApiError(503, "round_unavailable", "No active SatRush round available. Try again shortly.");
+        if (!request) return { roundId };
+        if (request.payload.roundId !== roundId) throw bad("round_closed", "Round closed. Load a new round and approve again.");
+        await verifyAndConsume(project, request.token, "satrush.deploy", request.payload);
+        return { accepted: true, submitted: false };
       }
       case "jellies":
         return { posts: await recentJellies(3) };

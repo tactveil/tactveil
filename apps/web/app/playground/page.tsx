@@ -1,3 +1,4 @@
+import { SatRushDemo } from "@/components/playground/SatRushDemo";
 import type { Metadata } from "next";
 import { PageGlow } from "@/components/Site";
 import { demoProject } from "@/lib/developer";
@@ -17,6 +18,7 @@ export const dynamic = "force-dynamic";
 const DEMOS = [
   { id: "passkey", title: "Sign in with a passkey", body: "Registers a temporary passkey on this device and signs you in. Playground accounts are deleted after 24 hours.", C: PasskeyDemo },
   { id: "verify", title: "Approve one exact action", body: "Your passkey approves a specific withdrawal. The backend accepts it once, for that payload only.", C: VerifyDemo },
+  { id: "satrush", title: "SatRush mining approval", body: "Choose a tile in a live SatRush round. Your passkey approves a simulated 1 USDC deployment once. This unofficial demo sends no transaction and spends no funds.", C: SatRushDemo },
   { id: "jellyjelly", title: "Tactveil × JellyJelly: passkey-approved tips", body: "Tip a creator on a live JellyJelly post. Your passkey approves that one exact tip, and the backend checks it against the real post before accepting it once. Demo mode: no funds move.", C: JellyDemo },
   { id: "null403", title: "Tactveil × NULL403: a passkey answers an AI agent", body: "An AI agent asks, through NULL403, to push to a branch its grant does not cover. Your passkey approves that one signed request, and only then does the backend sign a one-time NULL403 grant for it. Replay it or swap the branch, and it is refused.", C: Null403Demo },
   { id: "device", title: "Device risk, with consent", body: "An optional risk signal from the open-source FingerprintJS library. It can raise a step-up; it can never sign anyone in.", C: DeviceDemo },
