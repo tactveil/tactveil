@@ -21,6 +21,16 @@ Both SDK clients default to `https://tactveil.com`. [API health](https://tactvei
 
 Install the [browser SDK](https://www.npmjs.com/package/@tactveil/sdk), [server SDK](https://www.npmjs.com/package/@tactveil/server) or [Solana SDK](https://www.npmjs.com/package/@tactveil/solana) from npm. The server checks both signatures by default. The Solana program checks Ed25519 only. [Issuer initialization](https://explorer.solana.com/tx/3ore2jwBSJ5xNdQyautqKsFQuhk5cYYnDyPPNbmVZbUctEChdFqG9NHQD31EKjkB2QenGeKiusFref3yoHZnC4K8) finalized at Solana mainnet slot 485367933. The [passkey approval](https://explorer.solana.com/tx/tgd3KXVy9Dw5TVxEYyUruTfD1nqKoJFEE4UM5b9sEufiBXL2Lroq9nhhaaLg4AbtptX6EZQkxzJtbDHUVo5hvSp) finalized at slot 485371551. A mainnet simulation at slot 485371674 rejected the same approval before expiry because the [nullifier](https://explorer.solana.com/address/4zxLs3tRjANUHmkDFxPezcEYmwQWpZm5fmiZANAFhNCL) already existed.
 
+## Tactveil × SatRush
+
+<a href="https://tactveil.com/playground#satrush"><img src="docs/brand/satrush-x.png" width="600" alt="Tactveil × SatRush. Pick a tile. Approve it once."></a>
+
+[Try the demo](https://tactveil.com/playground#satrush) with a temporary Playground passkey. Load an active round, pick a tile and approve a simulated 1 USDC deployment. The server checks that the round is still active and accepts the approval once, only for that tile and amount.
+
+This unofficial demo reads [SatRush’s public round feed](https://api.satrush.io/api/v1/rounds?limit=3). It never connects to a wallet or submits a transaction. If the round closes while you approve, load a new round and try again.
+
+[Download the announcement graphic](docs/brand/satrush-x.png) · [Alternate graphic](docs/brand/satrush-x-alt.png)
+
 ## How verification works
 
 - **Live signing keys.** `curl https://tactveil.com/api/v1/keys` returns the issuer keys and a manifest signed with SLH-DSA (FIPS 205). [/verify](https://tactveil.com/verify) checks that signature in your browser with an independent implementation, and gives an OpenSSL script for your own machine.
