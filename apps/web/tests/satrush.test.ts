@@ -21,3 +21,17 @@ it("limits simulated deployments to one valid tile and exactly one USDC", () => 
     expect(satRushDeployment.safeParse({ ...payload, ...change }).success).toBe(false);
   }
 });
+
+it("does not choose a round when two rounds claim to be active", async () => {
+  vi.stubGlobal("fetch", async () => Response.json({
+    data: [{ id: 12, state: "active" }, { id: 13, state: "active" }],
+  }));
+  expect(await activeSatRushRound()).toBeNull();
+});
+
+it("rejects malformed feed entries even alongside a valid round", async () => {
+  vi.stubGlobal("fetch", async () => Response.json({
+    data: [{ id: 12, state: "active" }, { id: "13", state: "active" }],
+  }));
+  await expect(activeSatRushRound()).rejects.toThrow();
+});
