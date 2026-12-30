@@ -79,8 +79,8 @@ importers:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.20(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       null403:
-        specifier: 0.22.0
-        version: 0.22.0
+        specifier: 0.25.0
+        version: 0.25.0
       postgres:
         specifier: 4.3.0
         version: 4.3.0
@@ -2773,8 +2773,8 @@ packages:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
-  null403@0.22.0:
-    resolution: {integrity: sha512-q21Z6jeHsWVrpfYievMU7k/IPNKnxhMii8yRwE44dnRta/6U0l90Ro/ANUiiOAVXDGJ6mUnkFS7Vj8YVIAoLyw==}
+  null403@0.25.0:
+    resolution: {integrity: sha512-NEiB+NSODgDo/YdfHM9i6dZQlTGpAu0K4T/UgANbMOB/ZLCaliTEuX5GpKX0Fy+6CsQmbkbZ49ftsSq3f6Ze5g==}
     engines: {node: '>=20.19'}
     hasBin: true
     peerDependencies:
@@ -6150,7 +6150,7 @@ snapshots:
 
   node-releases@2.0.69: {}
 
-  null403@0.22.0:
+  null403@0.25.0:
     dependencies:
       '@noble/curves': 2.5.2
       '@noble/hashes': 2.5.1
