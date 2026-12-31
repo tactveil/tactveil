@@ -83,8 +83,8 @@ importers:
         specifier: 0.25.0
         version: 0.25.0
       postgres:
-        specifier: 4.3.0
-        version: 4.3.0
+        specifier: 4.4.0
+        version: 4.4.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -95,8 +95,8 @@ importers:
         specifier: ^0.0.1
         version: 0.0.1
       sugar-high:
-        specifier: 2.8.1
-        version: 2.8.1
+        specifier: 2.9.1
+        version: 2.9.1
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -2900,8 +2900,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  postgres@4.3.0:
-    resolution: {integrity: sha512-szNqTXEd4J7oYteLv420B2uDz1dVciUuS15aLjiJUdLma3vRpgxXJgX6cbYiAK8BfLmSwhhdnqe8xgC5Dsuy2w==}
+  postgres@4.4.0:
+    resolution: {integrity: sha512-OR7jbRWqjJO0XIKDPkNF7la2bG0ANYGYsrdOsU/CuaPmU+ACp8KsUrlrRlXA6BghcImnLswCI3NZABcdguKs6w==}
     engines: {node: '>=18'}
 
   prelude-ls@1.2.1:
@@ -2985,6 +2985,7 @@ packages:
 
   rpc-websockets@9.3.9:
     resolution: {integrity: sha512-2iQDaTB4g5fDB2ihrTFSJSibCEuxaRi1q7qTW7ZO9/M5/TC+ToHA4D9/ffNLEbAoHNNrcdeP05oATNk44SKZXA==}
+    deprecated: This version is deprecated. Please upgrade to rpc-websockets@10.
 
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
@@ -3153,8 +3154,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  sugar-high@2.8.1:
-    resolution: {integrity: sha512-ZIO0nGQHOUbyKaoAXpy8ephPTpurlA3gUxwvHPLjw0I9XXiorT6vOxi5sN0x9pLzTQouoS1+Y960WlRLzB8V+A==}
+  sugar-high@2.9.1:
+    resolution: {integrity: sha512-x38wGmPheIxfPT6Yg4ZQnUUxH13rcN8NEX5FsxTuxQaaNKO7aAKwcfOwgTHpnfazFwYdDH0ujWYuuhNmBJdv5w==}
 
   superstruct@2.0.2:
     resolution: {integrity: sha512-uV+TFRZdXsqXTL2pRvujROjdZQ4RAlBUS5BTh9IGm+jTqQntYThciG/qu57Gs69yjnVUSqdxF9YLmSnpupBW9A==}
@@ -6278,7 +6279,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  postgres@4.3.0: {}
+  postgres@4.4.0: {}
 
   prelude-ls@1.2.1: {}
 
@@ -6646,7 +6647,7 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.20(supports-color@7.2.0)
 
-  sugar-high@2.8.1: {}
+  sugar-high@2.9.1: {}
 
   superstruct@2.0.2: {}
 
