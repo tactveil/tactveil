@@ -83,6 +83,20 @@ describe("TVA1 hybrid authorization token", () => {
     expect(() => verifyToken(t, { ...verifyOpts, keys: keys.map((k) => ({ ...k, status: "revoked" as const })) })).toThrow(/no usable/);
   });
 
+  it("rejects a clock skew that is negative, fractional or wider than five minutes", async () => {
+    const t = await signToken(claims(), "k1", ["Ed25519", "ML-DSA-65"], signer);
+    for (const clockSkewSeconds of [-1, 1.5, 301, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(() => verifyToken(t, { ...verifyOpts, clockSkewSeconds })).toThrow(/clockSkewSeconds/);
+    }
+    expect(verifyToken(t, { ...verifyOpts, clockSkewSeconds: 0 }).sub).toBe("usr_1");
+    expect(verifyToken(t, { ...verifyOpts, clockSkewSeconds: 300 }).sub).toBe("usr_1");
+  });
+
+  it("rejects a token whose expiry is not after its issue time", async () => {
+    const t = await signToken(claims({ exp: now }), "k1", ["Ed25519", "ML-DSA-65"], signer);
+    expect(() => verifyToken(t, verifyOpts)).toThrow(/expiry must be after issue time/);
+  });
+
   it("rejects mismatched signature count", async () => {
     const t = await signToken(claims(), "k1", ["Ed25519", "ML-DSA-65"], signer);
     expect(() => parseToken(t.split(".").slice(0, 3).join("."))).toThrow(/signature count/);

@@ -144,7 +144,10 @@ function toKeyObject(spki: string): KeyObject {
   return k;
 }
 
-const NODE_KEY_TYPE: Record<SignatureAlg, string> = { Ed25519: "ed25519", "ML-DSA-65": "ml-dsa-65" };
+const DEFAULT_CLOCK_SKEW_SECONDS = 30;
+const MAX_CLOCK_SKEW_SECONDS = 300;
+
+const NODE_KEY_TYPE:Record<SignatureAlg, string> = { Ed25519: "ed25519", "ML-DSA-65": "ml-dsa-65" };
 
 export interface VerifyTokenOptions {
   keys: PublicKeyEntry[];
@@ -177,7 +180,14 @@ export function verifyToken(token: string, opts: VerifyTokenOptions): Authorizat
   });
   const c = parsed.claims;
   const now = opts.now ?? Math.floor(Date.now() / 1000);
-  const skew = opts.clockSkewSeconds ?? 30;
+  const skew = opts.clockSkewSeconds ?? DEFAULT_CLOCK_SKEW_SECONDS;
+  // A negative or huge skew would silently widen the expiry window, so refuse it.
+  if (!Number.isSafeInteger(skew) || skew < 0 || skew > MAX_CLOCK_SKEW_SECONDS) {
+    throw new RangeError(`clockSkewSeconds must be a whole number from 0 to ${MAX_CLOCK_SKEW_SECONDS}`);
+  }
+  if (typeof c.exp === "number" && typeof c.iat === "number" && c.exp <= c.iat) {
+    throw new TokenError("malformed", "expiry must be after issue time");
+  }
   if (typeof c.exp !== "number" || now > c.exp + skew) throw new TokenError("expired", "authorization expired");
   if (typeof c.iat !== "number" || c.iat > now + skew) throw new TokenError("not_yet_valid", "issued in the future");
   if (c.aud !== opts.audience) throw new TokenError("wrong_audience", "authorization was issued for another project");
