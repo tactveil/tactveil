@@ -6,6 +6,11 @@ export const metadata: Metadata = { title: "Changelog", alternates: { canonical:
 export default function Changelog() {
   return (
     <Page title="Changelog">
+      <h2>0.1.4, 31 December 2026</h2>
+      <ul>
+        <li>Server SDK: verifyToken accepts a clock skew of 0 to 300 seconds only, and rejects tokens whose expiry is not after their issue time.</li>
+        <li>NULL403 demo runs on null403 0.25.0.</li>
+      </ul>
       <h2>0.1.3, 26 December 2026</h2>
       <ul>
         <li>NULL403 demo in the playground: an AI agent asks through NULL403 for one action its grant does not cover. Your passkey approves that exact signed request, and the backend then signs a one-time NULL403 grant. Replays and swapped requests are refused.</li>
