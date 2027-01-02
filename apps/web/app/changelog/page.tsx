@@ -6,6 +6,11 @@ export const metadata: Metadata = { title: "Changelog", alternates: { canonical:
 export default function Changelog() {
   return (
     <Page title="Changelog">
+      <h2>0.1.5, 2 January 2027</h2>
+      <ul>
+        <li>Browser SDK: importPrivateCredential rejects a malformed backup with invalid_private_credential instead of storing it as a different identity.</li>
+        <li>Browser SDK: private credential calls report blocked browser storage as storage_unavailable.</li>
+      </ul>
       <h2>0.1.4, 31 December 2026</h2>
       <ul>
         <li>Server SDK: verifyToken accepts a clock skew of 0 to 300 seconds only, and rejects tokens whose expiry is not after their issue time.</li>
