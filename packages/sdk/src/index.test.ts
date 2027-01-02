@@ -167,3 +167,27 @@ describe("constructor options", () => {
     expect(() => new Tactveil(KEY, { apiUrl: API, timeoutMs })).toThrow(expect.objectContaining({ code: "invalid_timeout" }));
   });
 });
+
+describe("private credential storage", () => {
+  const config = { config: { body: { data: { projectId: "prj_1" } } } };
+
+  it("rejects a malformed backup secret with a typed error and stores nothing", async () => {
+    mockApi(config);
+    const tv = new Tactveil(KEY, { apiUrl: API });
+    for (const secret of ["not-a-secret", "", "Gr45q0f4RNsnZlrjM+2Kn9PXClnY1cshXKS3jhmyse"]) {
+      await expect(tv.importPrivateCredential(secret)).rejects.toMatchObject({ code: "invalid_private_credential" });
+    }
+    await expect(tv.hasPrivateCredential()).resolves.toBe(false);
+    await tv.importPrivateCredential("Gr45q0f4RNsnZlrjM+2Kn9PXClnY1cshXKS3jhmyseQ=");
+    await expect(tv.exportPrivateCredential()).resolves.toBe("Gr45q0f4RNsnZlrjM+2Kn9PXClnY1cshXKS3jhmyseQ=");
+  });
+
+  it("reports blocked browser storage as storage_unavailable", async () => {
+    vi.stubGlobal("localStorage", { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); }, removeItem() { throw new Error("blocked"); } });
+    mockApi(config);
+    const tv = new Tactveil(KEY, { apiUrl: API });
+    await expect(tv.hasPrivateCredential()).rejects.toMatchObject({ code: "storage_unavailable" });
+    await expect(tv.exportPrivateCredential()).rejects.toMatchObject({ code: "storage_unavailable" });
+    await expect(tv.forgetPrivateCredential()).rejects.toMatchObject({ code: "storage_unavailable" });
+  });
+});

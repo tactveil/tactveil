@@ -77,6 +77,8 @@ export interface Capabilities {
 
 const DEFAULT_API = "https://tactveil.com";
 const PRIVATE_KEY_PREFIX = "tactveil:private:";
+/** Identity.export(): standard base64 of a 32-byte private key. */
+const PRIVATE_SECRET_SHAPE = /^[A-Za-z0-9+/]{43}=$/;
 const CREDENTIAL_KEY_PREFIX = "tactveil:credential:";
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -282,9 +284,19 @@ export class Tactveil {
     return PRIVATE_KEY_PREFIX + (await this.project()).projectId;
   }
 
+  /** Runs a browser-storage call, mapping a blocked or missing localStorage to a typed error. */
+  private static storage<T>(run: () => T): T {
+    try {
+      return run();
+    } catch {
+      throw new TactveilError("storage_unavailable", "browser storage is blocked or unavailable");
+    }
+  }
+
   /** True if this browser holds a private credential for this project. */
   async hasPrivateCredential(): Promise<boolean> {
-    return localStorage.getItem(await this.storageKey()) !== null;
+    const key = await this.storageKey();
+    return Tactveil.storage(() => localStorage.getItem(key)) !== null;
   }
 
   /**
@@ -311,17 +323,28 @@ export class Tactveil {
 
   /** Base64 private secret, for user-controlled backup. Treat it like a password. */
   async exportPrivateCredential(): Promise<string | null> {
-    return localStorage.getItem(await this.storageKey());
+    const key = await this.storageKey();
+    return Tactveil.storage(() => localStorage.getItem(key));
   }
 
+  /** Restores a backup from exportPrivateCredential(). A malformed secret is rejected before anything is stored. */
   async importPrivateCredential(secret: string): Promise<void> {
     const { Identity } = await import("@semaphore-protocol/core");
-    Identity.import(secret); // throws if malformed
-    localStorage.setItem(await this.storageKey(), secret);
+    // Identity.import accepts any string, so check the export shape: base64 of a 32-byte key.
+    let valid = false;
+    try {
+      valid = PRIVATE_SECRET_SHAPE.test(secret) && Identity.import(secret).export() === secret;
+    } catch {
+      valid = false;
+    }
+    if (!valid) throw new TactveilError("invalid_private_credential", "this is not a valid private credential backup");
+    const key = await this.storageKey();
+    Tactveil.storage(() => localStorage.setItem(key, secret));
   }
 
   async forgetPrivateCredential(): Promise<void> {
-    localStorage.removeItem(await this.storageKey());
+    const key = await this.storageKey();
+    Tactveil.storage(() => localStorage.removeItem(key));
   }
 
   /**
